@@ -1002,9 +1002,34 @@
       grid-template-columns: 1.05fr 1fr;
       gap: 28px;
       align-items: start;
+      max-width: 100%;
     }
+    .detail-layout > * { min-width: 0; }
     @media (max-width: 780px) {
-      .detail-layout { grid-template-columns: 1fr; gap: 18px; }
+      .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    }
+    .btn-instagram {
+      background: #9B5168;
+      color: #FFFFFF;
+    }
+    .btn-instagram:hover { background: #844257; }
+    .detail-footer-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      flex: 1;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+    .detail-footer-actions .btn {
+      padding: 11px 12px;
+      font-size: 12.5px;
+      gap: 6px;
+    }
+    @media (max-width: 410px) {
+      .copy-btn-label { display: none; }
+      .detail-footer-actions .btn-copy-icon { padding: 11px 12px; flex-shrink: 0; }
     }
 
     .gallery-main {
@@ -1714,12 +1739,16 @@
         <button class="icon-btn admin-only" id="btnDetailDelete" type="button" title="Excluir peça" aria-label="Excluir peça" style="color:var(--danger); border-color:rgba(163,83,71,0.3); background:var(--danger-soft); flex-shrink:0;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
         </button>
-        <div style="display:flex; gap:8px; margin-left:auto; flex:1; justify-content:flex-end; flex-wrap:nowrap; min-width:0;">
-          <button class="btn btn-outline btn-sm" id="btnDetailCopy" type="button" style="padding:11px 14px; font-size:12.5px;">
+        <div class="detail-footer-actions">
+          <button class="btn btn-outline btn-sm btn-copy-icon" id="btnDetailCopy" type="button" title="Copiar descrição" aria-label="Copiar descrição">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copiar
+            <span class="copy-btn-label">Copiar</span>
           </button>
-          <button class="btn btn-sage btn-sm" id="btnDetailWhatsApp" type="button" style="padding:11px 16px; font-size:12.5px; flex:1; max-width:210px;">
+          <button class="btn btn-instagram btn-sm" id="btnDetailInstagram" type="button" title="Enviar no Direct do Instagram" style="flex:1; max-width:170px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>Direct</span>
+          </button>
+          <button class="btn btn-sage btn-sm" id="btnDetailWhatsApp" type="button" title="Enviar no WhatsApp" style="flex:1.1; max-width:185px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span id="detailWhatsAppLabel">WhatsApp</span>
           </button>
@@ -2019,13 +2048,36 @@
       </div>
       <div class="modal-scroll" style="display:flex; flex-direction:column; gap:10px;">
         <p style="margin:0 0 4px; font-size:13px; color:var(--muted);">Escolha como deseja enviar para facilitar a identificação da peça:</p>
-        <button class="btn btn-sage" id="btnWaSendWithPhoto" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left;">
+        <button class="btn btn-sage" id="btnWaSendWithPhoto" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left; white-space:normal; line-height:1.3;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
           <span><strong>Enviar foto + informações</strong><br><span style="font-weight:400; font-size:11.5px; opacity:0.9;">Anexa a foto selecionada e a descrição juntas</span></span>
         </button>
-        <button class="btn btn-outline" id="btnWaOpenStoreChat" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left;">
+        <button class="btn btn-outline" id="btnWaOpenStoreChat" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left; white-space:normal; line-height:1.3;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span><strong>Abrir conversa direto da loja</strong><br><span style="font-weight:400; font-size:11.5px; color:var(--muted);">Envia descrição e link direto para a foto</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instagram Direct Share Modal -->
+  <div class="modal-backdrop" id="igShareModal">
+    <div class="modal-panel compact">
+      <div class="modal-header">
+        <h3 class="modal-title">Direct do Instagram</h3>
+        <button class="icon-btn" data-close="igShareModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll" style="display:flex; flex-direction:column; gap:10px;">
+        <p style="margin:0 0 4px; font-size:13px; color:var(--muted);">Escolha como deseja enviar a peça para o Instagram:</p>
+        <button class="btn btn-instagram" id="btnIgOpenDirect" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left; white-space:normal; line-height:1.3;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span><strong id="igDirectTitle">Abrir Direct da @mixrouparia</strong><br><span style="font-weight:400; font-size:11.5px; opacity:0.92;">Copia a descrição e o link da foto para colar no chat</span></span>
+        </button>
+        <button class="btn btn-outline" id="btnIgSharePhoto" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left; white-space:normal; line-height:1.3;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+          <span><strong>Enviar foto + informações</strong><br><span style="font-weight:400; font-size:11.5px; color:var(--muted);">Anexa a foto selecionada e a descrição para enviar no Instagram</span></span>
         </button>
       </div>
     </div>
@@ -2050,7 +2102,7 @@
     "settings": {
       "storeName": "Mix Rouparia",
       "storeSubtitle": "Moda Feminina • Atacado & Varejo",
-      "instagram": "",
+      "instagram": "@mixrouparia",
       "whatsapp": "",
       "logo": "data:image/jpeg;base64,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",
       "defaultPriceMode": "ambos",
@@ -2096,6 +2148,8 @@
     (function () {
       'use strict';
 
+      const DEFAULT_INSTAGRAM_HANDLE = 'mixrouparia';
+      const DEFAULT_INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/mixrouparia?hvrq=ZGE5OG83MGttdXhw';
       const STORAGE_KEY = 'mix_rouparia_web_state_v1';
       const CATEGORIES = [
         { id: 'blusas', label: 'Blusas' },
@@ -2383,10 +2437,10 @@
           footWa.style.display = 'none';
         }
 
-        const igRaw = String(state.settings.instagram || '').trim().replace(/^@/, '');
+        const igRaw = getInstagramHandle();
         const footIg = document.getElementById('footerInstagram');
         if (igRaw) {
-          footIg.href = `https://instagram.com/${igRaw}`;
+          footIg.href = getInstagramProfileUrl();
           footIg.textContent = `@${igRaw}`;
           footIg.style.display = '';
         } else {
@@ -2675,7 +2729,7 @@
         if (detailImgIdx >= imgs.length) detailImgIdx = 0;
 
         document.getElementById('detailHeaderCategory').textContent = [catLabel(item.category), col ? col.name : ''].filter(Boolean).join(' • ');
-        document.getElementById('detailWhatsAppLabel').textContent = state.settings.whatsapp ? 'Pedir no WhatsApp' : 'Enviar no WhatsApp';
+        document.getElementById('detailWhatsAppLabel').textContent = 'WhatsApp';
 
         const showRetail = activePriceMode === 'ambos' || activePriceMode === 'varejo';
         const showWholesale = (activePriceMode === 'ambos' || activePriceMode === 'atacado') && Number(item.wholesalePrice) > 0;
@@ -3198,6 +3252,34 @@
         showToast('Coleção excluída');
       });
 
+      function getInstagramHandle() {
+        const raw = String(state.settings.instagram || '').trim();
+        if (!raw) return DEFAULT_INSTAGRAM_HANDLE;
+        const urlMatch = raw.match(/instagram\.com\/([^/?#]+)/i);
+        if (urlMatch) return urlMatch[1].replace(/^@/, '').trim() || DEFAULT_INSTAGRAM_HANDLE;
+        return raw.replace(/^@/, '').trim() || DEFAULT_INSTAGRAM_HANDLE;
+      }
+
+      function getInstagramProfileUrl() {
+        const raw = String(state.settings.instagram || '').trim();
+        if (raw.startsWith('http')) return raw;
+        const handle = getInstagramHandle();
+        if (handle.toLowerCase() === DEFAULT_INSTAGRAM_HANDLE) {
+          return DEFAULT_INSTAGRAM_PROFILE_URL;
+        }
+        return 'https://www.instagram.com/' + encodeURIComponent(handle);
+      }
+
+      function openInstagramDirectChat(item) {
+        const handle = getInstagramHandle();
+        const msg = buildWhatsAppMessage(item, true);
+        copyText(msg, `Descrição copiada! É só colar no Direct da @${handle}`);
+        const url = 'https://ig.me/m/' + encodeURIComponent(handle);
+        setTimeout(() => {
+          window.open(url, '_blank', 'noopener');
+        }, 120);
+      }
+
       function slugifyName(name) {
         return String(name || 'peca')
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -3329,6 +3411,29 @@
       document.getElementById('btnDetailCopy').addEventListener('click', () => {
         const item = state.products.find((p) => p.id === detailProductId);
         if (item) copyText(buildCaption(item), 'Descrição copiada! Pronto para colar.');
+      });
+      document.getElementById('btnDetailInstagram').addEventListener('click', () => {
+        const item = state.products.find((p) => p.id === detailProductId);
+        if (!item) return;
+        const file = getSelectedShareFile(item);
+        const supportsFile = canNativeShareFile(file);
+        const handle = getInstagramHandle();
+        if (supportsFile) {
+          document.getElementById('igDirectTitle').textContent = `Abrir Direct da @${handle}`;
+          openModal('igShareModal');
+          return;
+        }
+        openInstagramDirectChat(item);
+      });
+      document.getElementById('btnIgOpenDirect').addEventListener('click', () => {
+        const item = state.products.find((p) => p.id === detailProductId);
+        closeModal('igShareModal');
+        if (item) openInstagramDirectChat(item);
+      });
+      document.getElementById('btnIgSharePhoto').addEventListener('click', () => {
+        const item = state.products.find((p) => p.id === detailProductId);
+        closeModal('igShareModal');
+        if (item) shareFileWithCaption(item);
       });
       document.getElementById('btnDetailWhatsApp').addEventListener('click', () => {
         const item = state.products.find((p) => p.id === detailProductId);
