@@ -10,7 +10,7 @@ Catálogo minimalista e elegante de moda feminina (Atacado & Varejo).
 Blusas • Calças • Vestidos • Conjuntos • Macacão
 
 ## Como atualizar as peças
-1. Abra o link com `?admin=1` (ou clique em **Área da loja** no rodapé).
+1. Abra o seu link privado com `?admin=1` (o link de clientes não exibe nenhuma opção de edição ou área da loja).
 2. Adicione suas novas peças ou coleções (use **Colar texto** para preencher direto da mensagem do WhatsApp).
 3. Abra **Gerenciar → Baixar site atualizado (.html)**.
 4. Substitua o arquivo `index.html` neste repositório para publicar a atualização para todas as clientes.

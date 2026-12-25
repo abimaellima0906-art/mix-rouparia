@@ -1643,10 +1643,10 @@
       <span id="footerStoreName">Mix Rouparia</span>
     </div>
     <div id="footerSubtitle">Moda Feminina • Atacado &amp; Varejo</div>
-    <div class="footer-links">
+    <div class="footer-links" id="footerLinks">
       <a id="footerInstagram" href="#" target="_blank" rel="noopener" style="display:none;"></a>
       <a id="footerWhatsApp" href="#" target="_blank" rel="noopener" style="display:none;">WhatsApp</a>
-      <button type="button" id="btnFooterToggleMode">Ver como cliente</button>
+      <button type="button" id="btnFooterToggleMode" class="admin-only">Ver como cliente</button>
     </div>
   </footer>
 
@@ -1922,7 +1922,7 @@
           <div class="toggle-row">
             <div class="toggle-info">
               <strong>Modo visualização do cliente</strong>
-              <span>Oculta botões de edição e adição para mostrar a vitrine limpa</span>
+              <span>Oculta todos os botões de edição e a área da loja. Para voltar a editar, use o link com ?admin=1</span>
             </div>
             <label class="switch">
               <input type="checkbox" id="stClientMode" />
@@ -2323,7 +2323,11 @@
           footIg.style.display = 'none';
         }
 
-        document.getElementById('btnFooterToggleMode').textContent = clientMode ? 'Área da loja' : 'Ver como cliente';
+        document.getElementById('btnFooterToggleMode').textContent = 'Ver como cliente';
+        const footerLinksEl = document.getElementById('footerLinks');
+        if (footerLinksEl) {
+          footerLinksEl.style.display = (waDigits || igRaw || !clientMode) ? '' : 'none';
+        }
 
         // Hero thumbs from featured or first piece
         const heroThumbs = document.getElementById('heroThumbs');
