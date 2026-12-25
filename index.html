@@ -1431,26 +1431,60 @@
       padding: 20px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: 12px;
-      object-fit: contain;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+    .lightbox-frame {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      max-width: 100%;
+      max-height: 90vh;
     }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 14px;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 33, 29, 0.12);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .lightbox-close:hover { background: #FFFFFF; transform: scale(1.06); }
+    .lightbox-close:active { transform: scale(0.95); }
+    .gallery-corner-btn {
+      position: absolute;
+      top: 12px;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 33, 29, 0.1);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(43, 33, 29, 0.16);
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .gallery-corner-btn:hover { background: #FFFFFF; transform: scale(1.06); }
+    .gallery-corner-btn:active { transform: scale(0.95); }
+    .gallery-corner-btn.left { left: 12px; }
+    .gallery-corner-btn.right { right: 12px; }
 
     /* ===== Footer ===== */
     .site-footer {
@@ -1988,10 +2022,12 @@
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="btnCloseLightbox" type="button" aria-label="Fechar foto">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <img id="lightboxImg" src="" alt="Visualização ampliada" />
+    <div class="lightbox-frame">
+      <button class="lightbox-close" id="btnCloseLightbox" type="button" title="Voltar para a página principal" aria-label="Fechar e voltar para a página principal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Visualização ampliada" />
+    </div>
   </div>
 
   <!-- Toast -->
@@ -2640,7 +2676,7 @@
           <div class="detail-layout">
             <div>
               <div class="gallery-main">
-                ${imgs.length ? `<img id="detailMainImg" src="${imgs[detailImgIdx]}" alt="${esc(item.name)}" /><a id="btnDownloadMainImg" href="${imgs[detailImgIdx]}" download="${slugifyName(item.name)}.jpg" title="Baixar esta foto" aria-label="Baixar esta foto" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.92); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>` : `<div class="card-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>`}
+                ${imgs.length ? `<img id="detailMainImg" src="${imgs[detailImgIdx]}" alt="${esc(item.name)}" /><a id="btnDownloadMainImg" class="gallery-corner-btn left" href="${imgs[detailImgIdx]}" download="${slugifyName(item.name)}.jpg" title="Baixar esta foto" aria-label="Baixar esta foto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a><button type="button" id="btnGalleryClose" class="gallery-corner-btn right" title="Voltar para a página principal" aria-label="Fechar e voltar para a página principal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : `<div class="card-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>`}
                 ${imgs.length > 1 ? `
                   <button class="gallery-nav prev" id="btnGalleryPrev" type="button" aria-label="Foto anterior">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
@@ -2703,6 +2739,8 @@
           </div>
         `;
 
+        const galleryClose = document.getElementById('btnGalleryClose');
+        if (galleryClose) galleryClose.addEventListener('click', (e) => { e.stopPropagation(); closeModal('detailModal'); });
         const mainImg = document.getElementById('detailMainImg');
         if (mainImg) mainImg.addEventListener('click', () => openLightbox(imgs[detailImgIdx]));
         const prev = document.getElementById('btnGalleryPrev');
@@ -3320,6 +3358,7 @@
       });
       document.getElementById('btnCloseLightbox').addEventListener('click', () => {
         document.getElementById('lightbox').classList.remove('open');
+        closeModal('detailModal');
       });
       document.getElementById('lightbox').addEventListener('click', (e) => {
         if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
