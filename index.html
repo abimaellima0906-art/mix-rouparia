@@ -3272,12 +3272,17 @@
 
       function openInstagramDirectChat(item) {
         const handle = getInstagramHandle();
-        const msg = buildWhatsAppMessage(item, true);
-        copyText(msg, `Descrição copiada! É só colar no Direct da @${handle}`);
+        const caption = buildCaption(item);
+        const link = getPieceShareUrl(item);
+        const lines = ['Olá! Gostaria de atendimento sobre esta peça:', '', caption];
+        if (link) {
+          lines.push('');
+          lines.push('📸 *Ver foto:* ' + link);
+        }
+        const msg = lines.join('\n');
+        copyText(msg, `Descrição copiada! Cole no Direct da @${handle}`);
         const url = 'https://ig.me/m/' + encodeURIComponent(handle);
-        setTimeout(() => {
-          window.open(url, '_blank', 'noopener');
-        }, 120);
+        window.open(url, '_blank', 'noopener');
       }
 
       function slugifyName(name) {
@@ -3415,14 +3420,6 @@
       document.getElementById('btnDetailInstagram').addEventListener('click', () => {
         const item = state.products.find((p) => p.id === detailProductId);
         if (!item) return;
-        const file = getSelectedShareFile(item);
-        const supportsFile = canNativeShareFile(file);
-        const handle = getInstagramHandle();
-        if (supportsFile) {
-          document.getElementById('igDirectTitle').textContent = `Abrir Direct da @${handle}`;
-          openModal('igShareModal');
-          return;
-        }
         openInstagramDirectChat(item);
       });
       document.getElementById('btnIgOpenDirect').addEventListener('click', () => {
