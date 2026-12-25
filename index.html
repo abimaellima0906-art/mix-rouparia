@@ -1963,6 +1963,29 @@
     </div>
   </div>
 
+  <!-- WhatsApp Share Choice Modal (shown when store WhatsApp is set & file share is supported) -->
+  <div class="modal-backdrop" id="waShareModal">
+    <div class="modal-panel compact">
+      <div class="modal-header">
+        <h3 class="modal-title">Enviar no WhatsApp</h3>
+        <button class="icon-btn" data-close="waShareModal" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll" style="display:flex; flex-direction:column; gap:10px;">
+        <p style="margin:0 0 4px; font-size:13px; color:var(--muted);">Escolha como deseja enviar para facilitar a identificação da peça:</p>
+        <button class="btn btn-sage" id="btnWaSendWithPhoto" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+          <span><strong>Enviar foto + informações</strong><br><span style="font-weight:400; font-size:11.5px; opacity:0.9;">Anexa a foto selecionada e a descrição juntas</span></span>
+        </button>
+        <button class="btn btn-outline" id="btnWaOpenStoreChat" type="button" style="width:100%; padding:14px 16px; justify-content:flex-start; text-align:left;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span><strong>Abrir conversa direto da loja</strong><br><span style="font-weight:400; font-size:11.5px; color:var(--muted);">Envia descrição e link direto para a foto</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="btnCloseLightbox" type="button" aria-label="Fechar foto">
@@ -2617,7 +2640,7 @@
           <div class="detail-layout">
             <div>
               <div class="gallery-main">
-                ${imgs.length ? `<img id="detailMainImg" src="${imgs[detailImgIdx]}" alt="${esc(item.name)}" />` : `<div class="card-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>`}
+                ${imgs.length ? `<img id="detailMainImg" src="${imgs[detailImgIdx]}" alt="${esc(item.name)}" /><a id="btnDownloadMainImg" href="${imgs[detailImgIdx]}" download="${slugifyName(item.name)}.jpg" title="Baixar esta foto" aria-label="Baixar esta foto" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.92); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>` : `<div class="card-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>`}
                 ${imgs.length > 1 ? `
                   <button class="gallery-nav prev" id="btnGalleryPrev" type="button" aria-label="Foto anterior">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
@@ -2672,7 +2695,7 @@
 
               <div class="caption-box">
                 <div class="caption-box-title">
-                  <span>Descrição pronta para WhatsApp</span>
+                  <span>Descrição pronta para WhatsApp</span><span style="font-weight:500; letter-spacing:0; text-transform:none; color:var(--nude-deep);">Foto + informações</span>
                 </div>
                 <pre class="caption-pre">${esc(caption)}</pre>
               </div>
@@ -3126,6 +3149,119 @@
         showToast('Coleção excluída');
       });
 
+      function slugifyName(name) {
+        return String(name || 'peca')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'peca';
+      }
+
+      function dataUrlToFile(dataUrl, filename) {
+        if (!dataUrl || !String(dataUrl).startsWith('data:')) return null;
+        try {
+          const parts = dataUrl.split(',');
+          const mimeMatch = parts[0].match(/data:([^;]+);/);
+          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const bin = atob(parts[1]);
+          const len = bin.length;
+          const u8 = new Uint8Array(len);
+          for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+          const ext = mime.includes('png') ? '.png' : (mime.includes('webp') ? '.webp' : '.jpg');
+          const finalName = filename.endsWith(ext) ? filename : filename.replace(/\.[a-z]+$/i, '') + ext;
+          return new File([u8], finalName, { type: mime });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getPieceShareUrl(item) {
+        if (!window.location.protocol.startsWith('http')) return '';
+        const u = new URL(window.location.href);
+        u.search = '';
+        u.hash = '';
+        u.searchParams.set('peca', item.id);
+        return u.toString();
+      }
+
+      function buildWhatsAppMessage(item, includeLink = false) {
+        const caption = buildCaption(item);
+        const waDigits = String(state.settings.whatsapp || '').replace(/\D/g, '');
+        const lines = [];
+        if (waDigits) {
+          lines.push('Olá! Tenho interesse nesta peça:');
+          lines.push('');
+        }
+        lines.push(caption);
+        if (includeLink) {
+          const link = getPieceShareUrl(item);
+          if (link) {
+            lines.push('');
+            lines.push('📸 *Ver foto:* ' + link);
+          }
+        }
+        return lines.join('\n');
+      }
+
+      function getSelectedShareFile(item) {
+        const imgs = item.images && item.images.length ? item.images : [];
+        if (!imgs.length) return null;
+        const idx = Math.min(detailImgIdx, imgs.length - 1);
+        const photoUrl = imgs[idx];
+        const colorTag = imgs.length > 1 ? '-foto-' + (idx + 1) : '';
+        return dataUrlToFile(photoUrl, slugifyName(item.name) + colorTag + '.jpg');
+      }
+
+      function canNativeShareFile(file) {
+        if (!file || typeof navigator.share !== 'function') return false;
+        if (typeof navigator.canShare !== 'function') return false;
+        try {
+          return navigator.canShare({ files: [file] });
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function shareFileWithCaption(item) {
+        const file = getSelectedShareFile(item);
+        const msg = buildWhatsAppMessage(item, false);
+        if (!canNativeShareFile(file)) {
+          openWaTextFallback(item);
+          return;
+        }
+        try {
+          const promise = navigator.share({
+            files: [file],
+            title: item.name,
+            text: msg,
+          });
+          // Copy text silently as backup in case a WhatsApp version drops text when sharing images
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).catch(() => {});
+          }
+          if (promise && typeof promise.catch === 'function') {
+            promise.catch((err) => {
+              if (err && err.name === 'AbortError') return;
+              openWaTextFallback(item);
+            });
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          openWaTextFallback(item);
+        }
+      }
+
+      function openWaTextFallback(item) {
+        const waDigits = String(state.settings.whatsapp || '').replace(/\D/g, '');
+        const text = buildWhatsAppMessage(item, true);
+        const url = waDigits
+          ? 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text)
+          : 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener');
+        if (getPieceShareUrl(item)) {
+          showToast('Abrindo WhatsApp com a descrição e o link da foto!');
+        }
+      }
+
       // Detail Modal Actions
       document.getElementById('btnDetailEdit').addEventListener('click', () => {
         const item = state.products.find((p) => p.id === detailProductId);
@@ -3148,13 +3284,29 @@
       document.getElementById('btnDetailWhatsApp').addEventListener('click', () => {
         const item = state.products.find((p) => p.id === detailProductId);
         if (!item) return;
-        const caption = buildCaption(item);
+        const file = getSelectedShareFile(item);
+        const supportsFile = canNativeShareFile(file);
         const waDigits = String(state.settings.whatsapp || '').replace(/\D/g, '');
-        const text = waDigits ? `Olá! Tenho interesse nesta peça:\n\n${caption}` : caption;
-        const url = waDigits
-          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}`
-          : `https://wa.me/?text=${encodeURIComponent(text)}`;
-        window.open(url, '_blank', 'noopener');
+
+        if (supportsFile && waDigits) {
+          openModal('waShareModal');
+          return;
+        }
+        if (supportsFile) {
+          shareFileWithCaption(item);
+          return;
+        }
+        openWaTextFallback(item);
+      });
+      document.getElementById('btnWaSendWithPhoto').addEventListener('click', () => {
+        const item = state.products.find((p) => p.id === detailProductId);
+        closeModal('waShareModal');
+        if (item) shareFileWithCaption(item);
+      });
+      document.getElementById('btnWaOpenStoreChat').addEventListener('click', () => {
+        const item = state.products.find((p) => p.id === detailProductId);
+        closeModal('waShareModal');
+        if (item) openWaTextFallback(item);
       });
 
       // Close handlers
@@ -3181,6 +3333,10 @@
       });
 
       renderAll();
+      const deepLinkPiece = new URLSearchParams(window.location.search).get('peca');
+      if (deepLinkPiece && state.products.some((p) => p.id === deepLinkPiece)) {
+        openDetail(deepLinkPiece);
+      }
     })();
   </script>
 </body>
