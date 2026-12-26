@@ -22,6 +22,73 @@
   ],
   "products": [
     {
+      "id": "prod_1798295468236",
+      "name": "Macacão Marília",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Crepe Líbano",
+      "size": "M40 G42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-marilia-my4iovsw-1-o3hs1.jpg",
+        "assets/products/macacao-marilia-my4ioxin-2-t7ce9.jpg",
+        "assets/products/macacao-marilia-my4ioyuy-3-osxsj.jpg",
+        "assets/products/macacao-marilia-my4ip0fu-4-3jtt3.jpg",
+        "assets/products/macacao-marilia-my4ip1sg-5-z98nf.jpg",
+        "assets/products/macacao-marilia-my4ip3iz-6-nrke1.jpg"
+      ],
+      "createdAt": "2026-12-26T14:31:08.236Z"
+    },
+    {
+      "id": "prod_1798295426314",
+      "name": "Vestido Tati",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe salina",
+      "size": "Veste 40 /42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-tati-my4inzg8-1-f4pfv.jpg",
+        "assets/products/vestido-tati-my4io16f-2-9u59j.jpg",
+        "assets/products/vestido-tati-my4io2sc-3-lqidk.jpg",
+        "assets/products/vestido-tati-my4ip5ce-4-iodkv.jpg",
+        "assets/products/vestido-tati-my4ip6ue-5-afxr7.jpg",
+        "assets/products/vestido-tati-my4ip83x-6-8q2pd.jpg"
+      ],
+      "createdAt": "2026-12-26T14:30:26.314Z"
+    },
+    {
+      "id": "prod_1798295382740",
+      "name": "Macacão MUSCLE",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha sensoriale",
+      "size": "Veste 38/40",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-muscle-my4in1tc-1-60tmr.jpg",
+        "assets/products/macacao-muscle-my4in3cs-2-3jon1.jpg",
+        "assets/products/macacao-muscle-my4in4yx-3-ytvat.jpg",
+        "assets/products/macacao-muscle-my4in6pa-4-lq5b5.jpg"
+      ],
+      "createdAt": "2026-12-26T14:29:42.744Z"
+    },
+    {
       "id": "prod_1798295329847",
       "name": "Conjunto Aura",
       "category": "conjuntos",
@@ -636,5 +703,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:28:59.234Z"
+  "updatedAt": "2026-12-26T14:31:26.287Z"
 }
