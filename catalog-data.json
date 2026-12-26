@@ -1,16 +1,14 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-26T13:30:00.000Z",
   "settings": {
     "storeName": "Mix Rouparia",
     "storeSubtitle": "Moda Feminina • Atacado & Varejo",
-    "instagram": "@mixrouparia",
+    "instagram": "",
     "whatsapp": "",
-    "logo": "assets/logo.jpg",
+    "logo": "assets/products/logo-loja-my4h6n2n-1-ay0pb.jpg",
     "defaultPriceMode": "ambos",
     "includeEmojis": true,
     "heroEyebrow": "Edição Especial • Nova Coleção",
-    "heroTitle": "Graça e Elegância em cada Detalhe",
+    "heroTitle": "Elegância atemporal em cada detalhe",
     "heroDesc": "Peças femininas com caimento impecável. Consulte valores no varejo e atacado diretamente pelo catálogo."
   },
   "collections": [
@@ -18,29 +16,293 @@
       "id": "col_festas",
       "name": "Coleção Festas",
       "subtitle": "Alfaiataria elegante • Edição especial",
-      "cover": "assets/products/vestido-anastacia-frente.jpg",
+      "cover": "assets/products/capa-colecao-festas-my4h6oed-1-e29ui.jpg",
       "createdAt": "2026-12-23T12:00:00.000Z"
     }
   ],
   "products": [
     {
-      "id": "prod_vestido_anastacia",
-      "name": "Vestido Anastácia",
+      "id": "prod_1798288942154",
+      "name": "Conjunto Jolie",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 140,
+      "wholesalePrice": 112,
+      "fabric": "Alfaiataria Barbie",
+      "size": "Veste 42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-jolie-my4h6q23-1-e579e.jpg",
+        "assets/products/conjunto-jolie-my4h6rmu-2-pn518.jpg",
+        "assets/products/conjunto-jolie-my4h6t5g-3-k19zd.jpg",
+        "assets/products/conjunto-jolie-my4h6un6-4-np4h1.jpg",
+        "assets/products/conjunto-jolie-my4h6w54-5-4dymo.jpg"
+      ],
+      "createdAt": "2026-12-26T12:42:22.155Z"
+    },
+    {
+      "id": "prod_1798288883314",
+      "name": "Vestido Lays",
       "category": "vestidos",
       "collectionId": "col_festas",
       "retailPrice": 110,
       "wholesalePrice": 88,
-      "fabric": "Alfaiataria Genova",
-      "size": "Único 40/42",
-      "colors": "Azul Marinho",
-      "notes": "Botões dourados laterais • Modelagem midi evasê",
+      "fabric": "Alf. barbie",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
       "status": "disponivel",
-      "isFeatured": true,
+      "isFeatured": false,
       "images": [
-        "assets/products/vestido-anastacia-frente.jpg",
-        "assets/products/vestido-anastacia-costas.jpg"
+        "assets/products/vestido-lays-my4h6xel-1-16x20.jpg",
+        "assets/products/vestido-lays-my4h6yo4-2-qule4.jpg",
+        "assets/products/vestido-lays-my4h7039-3-giusg.jpg"
       ],
-      "createdAt": "2026-12-23T12:00:00.000Z"
+      "createdAt": "2026-12-26T12:41:23.317Z"
+    },
+    {
+      "id": "prod_1798288828033",
+      "name": "Vestido Lays",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alf. barbie",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-lays-my4h71ft-1-a06bz.jpg",
+        "assets/products/vestido-lays-my4h72qv-2-mtp3j.jpg",
+        "assets/products/vestido-lays-my4h741i-3-7msg9.jpg",
+        "assets/products/vestido-lays-my4h75j6-4-ktlpi.jpg",
+        "assets/products/vestido-lays-my4h771k-5-gi2yi.jpg",
+        "assets/products/vestido-lays-my4h78ml-6-rlb6r.jpg",
+        "assets/products/vestido-lays-my4h7a1q-7-v3bgl.jpg",
+        "assets/products/vestido-lays-my4h7bmm-8-jzz7p.jpg",
+        "assets/products/vestido-lays-my4h7d1o-9-mj1pt.jpg"
+      ],
+      "createdAt": "2026-12-26T12:40:28.038Z"
+    },
+    {
+      "id": "prod_1798288664469",
+      "name": "Conjunto short saia",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha textura",
+      "size": "38/40/42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-short-saia-my4h7emn-1-1iyx5.jpg",
+        "assets/products/conjunto-short-saia-my4h7g4t-2-p10fy.jpg",
+        "assets/products/conjunto-short-saia-my4h7hh8-3-oboy0.jpg",
+        "assets/products/conjunto-short-saia-my4h7j1w-4-0n87x.jpg"
+      ],
+      "createdAt": "2026-12-26T12:37:44.470Z"
+    },
+    {
+      "id": "prod_1798288581196",
+      "name": "Vestido Líla",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe alfaiataria",
+      "size": "38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-lila-my4h7kb6-1-bci2i.jpg"
+      ],
+      "createdAt": "2026-12-26T12:36:21.196Z"
+    },
+    {
+      "id": "prod_1798288541451",
+      "name": "Vestido Mirela",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Alfaiataria Barbie",
+      "size": "Único 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-mirela-my4h7li1-1-qpbvw.jpg",
+        "assets/products/vestido-mirela-my4h7mtu-2-ti1h1.jpg",
+        "assets/products/vestido-mirela-my4h7o74-3-cyaf8.jpg"
+      ],
+      "createdAt": "2026-12-26T12:35:41.453Z"
+    },
+    {
+      "id": "prod_1798288392735",
+      "name": "Conjunto Anny",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe salina",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-anny-my4h7pn6-1-ixkcg.jpg",
+        "assets/products/conjunto-anny-my4h7qy8-2-jxikr.jpg",
+        "assets/products/conjunto-anny-my4h7sjc-3-xg6k1.jpg"
+      ],
+      "createdAt": "2026-12-26T12:33:12.737Z"
+    },
+    {
+      "id": "prod_1798288151976",
+      "name": "Vestido Jessica",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "",
+      "size": "",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-jessica-my4h7tx9-1-ra1iy.jpg",
+        "assets/products/vestido-jessica-my4h7vcb-2-emjt5.jpg"
+      ],
+      "createdAt": "2026-12-26T12:29:11.978Z"
+    },
+    {
+      "id": "prod_1798288030870",
+      "name": "Vestido Gio",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Crepe Larissa",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-gio-my4hc6pn-1-q70s7.jpg",
+        "assets/products/vestido-gio-my4hc8gu-2-8u3yi.jpg"
+      ],
+      "createdAt": "2026-12-26T12:27:10.871Z"
+    },
+    {
+      "id": "prod_1798287979867",
+      "name": "Pólo Tricô",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 60,
+      "wholesalePrice": 48,
+      "fabric": "Tricô modal",
+      "size": "36 ao 42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/polo-trico-my4hc9tb-1-wkvzr.jpg",
+        "assets/products/polo-trico-my4hcbal-2-qkwyy.jpg",
+        "assets/products/polo-trico-my4hccnr-3-pwztz.jpg",
+        "assets/products/polo-trico-my4hce2f-4-tkt8v.jpg"
+      ],
+      "createdAt": "2026-12-26T12:26:19.869Z"
+    },
+    {
+      "id": "prod_1798287588394",
+      "name": "Vestido lacinho",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe expandex",
+      "size": "Único",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-lacinho-my4hcfkh-1-7v12b.jpg"
+      ],
+      "createdAt": "2026-12-26T12:19:48.395Z"
+    },
+    {
+      "id": "prod_1798286948885",
+      "name": "Macacão Panamá",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe Líbano",
+      "size": "Único 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-panama-my4hcgzp-1-otc4u.jpg",
+        "assets/products/macacao-panama-my4hci98-2-em1y4.jpg"
+      ],
+      "createdAt": "2026-12-26T12:09:08.885Z"
+    },
+    {
+      "id": "prod_1798286883842",
+      "name": "Colete tricô",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 70,
+      "wholesalePrice": 56,
+      "fabric": "Tricô modal",
+      "size": "Único",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/colete-trico-my4hcjlp-1-k8bey.jpg",
+        "assets/products/colete-trico-my4hcl04-2-vsi2a.jpg"
+      ],
+      "createdAt": "2026-12-26T12:08:03.845Z"
+    },
+    {
+      "id": "prod_1798286823652",
+      "name": "Conjunto Quézia",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 120,
+      "wholesalePrice": 96,
+      "fabric": "Alfaiataria Genova",
+      "size": "Veste 40 ao 44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-quezia-my4hcmln-1-q6273.jpg",
+        "assets/products/conjunto-quezia-my4hcoc5-2-aoyj7.jpg"
+      ],
+      "createdAt": "2026-12-26T12:07:03.654Z"
     }
-  ]
+  ],
+  "version": 1,
+  "updatedAt": "2026-12-26T13:53:41.181Z"
 }
