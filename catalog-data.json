@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798294257082",
+      "name": "Conjunto Parque",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha suede",
+      "size": "38 e 40/42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-parque-my4hyx8v-1-qom1e.jpg",
+        "assets/products/conjunto-parque-my4hyyva-2-upxyj.jpg",
+        "assets/products/conjunto-parque-my4hz07p-3-cm9wh.jpg"
+      ],
+      "createdAt": "2026-12-26T14:10:57.083Z"
+    },
+    {
       "id": "prod_1798294199025",
       "name": "Tubinho",
       "category": "vestidos",
@@ -439,5 +459,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:10:03.189Z"
+  "updatedAt": "2026-12-26T14:11:02.640Z"
 }
