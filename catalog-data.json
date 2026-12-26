@@ -22,6 +22,27 @@
   ],
   "products": [
     {
+      "id": "prod_1798294962227",
+      "name": "Pólo Tricô",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 60,
+      "wholesalePrice": 48,
+      "fabric": "Tricô modal",
+      "size": "36 ao 42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/polo-trico-my4ie1cj-1-rrcwx.jpg",
+        "assets/products/polo-trico-my4ie2qd-2-6wxz1.jpg",
+        "assets/products/polo-trico-my4ie45e-3-ospho.jpg",
+        "assets/products/polo-trico-my4ie5hf-4-vjt47.jpg"
+      ],
+      "createdAt": "2026-12-26T14:22:42.231Z"
+    },
+    {
       "id": "prod_1798294864627",
       "name": "Conjunto cascata malha",
       "category": "conjuntos",
@@ -515,5 +536,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:21:06.813Z"
+  "updatedAt": "2026-12-26T14:22:49.591Z"
 }
