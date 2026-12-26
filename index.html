@@ -1028,6 +1028,94 @@
       color: var(--muted);
     }
 
+    /* ===== Size Chart Section (below all product cards) ===== */
+    .size-chart-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .size-chart-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .size-chart-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--nude-deep);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .size-chart-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .size-chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .size-chart-table th {
+      padding: 8px 6px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--nude);
+      text-align: center;
+    }
+    .size-chart-table th:first-child,
+    .size-chart-table td:first-child {
+      text-align: left;
+      padding-left: 8px;
+    }
+    .size-chart-table td {
+      padding: 10px 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .size-chart-table tbody tr:nth-child(even) {
+      background: rgba(243, 236, 230, 0.35);
+    }
+    .size-chart-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .size-pill {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .size-num {
+      color: var(--nude-deep);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .size-chart-note {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    @media (max-width: 400px) {
+      .size-chart-section { padding: 18px 12px 16px; }
+      .size-chart-table th { font-size: 9.5px; padding: 7px 3px; }
+      .size-chart-table td { font-size: 11.5px; padding: 9px 3px; }
+      .size-chart-table th:first-child,
+      .size-chart-table td:first-child { padding-left: 4px; }
+      .size-unit-hide { display: none; }
+    }
+
     /* ===== Empty State ===== */
     .empty-state {
       text-align: center;
@@ -1860,6 +1948,56 @@
         <div class="results-count" id="resultsCount"></div>
       </div>
       <div id="catalogGridContainer"></div>
+
+      <section class="size-chart-section" aria-labelledby="sizeChartTitle">
+        <div class="size-chart-head">
+          <div class="size-chart-eyebrow">Guia de Tamanhos</div>
+          <h3 class="size-chart-title" id="sizeChartTitle">Tabela de Medidas</h3>
+        </div>
+        <table class="size-chart-table">
+          <thead>
+            <tr>
+              <th>Tam.</th>
+              <th>Busto</th>
+              <th>Cintura</th>
+              <th>Quadril</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="size-pill">PP</span> <span class="size-num">(36)</span></td>
+              <td>78–84 <span class="size-unit-hide">cm</span></td>
+              <td>62–66 <span class="size-unit-hide">cm</span></td>
+              <td>90–94 <span class="size-unit-hide">cm</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">P</span> <span class="size-num">(38)</span></td>
+              <td>84–90 <span class="size-unit-hide">cm</span></td>
+              <td>66–70 <span class="size-unit-hide">cm</span></td>
+              <td>94–98 <span class="size-unit-hide">cm</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">M</span> <span class="size-num">(40)</span></td>
+              <td>90–96 <span class="size-unit-hide">cm</span></td>
+              <td>70–74 <span class="size-unit-hide">cm</span></td>
+              <td>98–102 <span class="size-unit-hide">cm</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">G</span> <span class="size-num">(42)</span></td>
+              <td>96–102 <span class="size-unit-hide">cm</span></td>
+              <td>74–78 <span class="size-unit-hide">cm</span></td>
+              <td>102–106 <span class="size-unit-hide">cm</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">GG</span> <span class="size-num">(44)</span></td>
+              <td>102–108 <span class="size-unit-hide">cm</span></td>
+              <td>78–82 <span class="size-unit-hide">cm</span></td>
+              <td>106–110 <span class="size-unit-hide">cm</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="size-chart-note">Medidas em centímetros (cm). Podem variar levemente conforme o tecido e a modelagem da peça.</p>
+      </section>
     </section>
 
     <!-- Collections View -->
