@@ -1720,7 +1720,6 @@
     <!-- Subtle Editorial Banner -->
     <section class="hero-strip" id="heroStrip">
       <div class="hero-copy">
-        <div class="hero-eyebrow" id="heroEyebrow">Edição Especial • Nova Coleção</div>
         <h2 class="hero-title" id="heroTitle">Graça e Elegância em cada Detalhe</h2>
         <p class="hero-desc" id="heroDesc">Peças femininas com caimento impecável. Consulte valores no varejo e atacado diretamente pelo catálogo.</p>
         <div class="hero-actions">
@@ -1730,9 +1729,6 @@
           </button>
           <button class="btn btn-outline admin-only" id="btnHeroAddCollection" type="button">
             Nova coleção
-          </button>
-          <button class="btn btn-outline client-only" id="btnClientSwitchTab" type="button">
-            Explorar coleções
           </button>
           <a class="btn btn-sage client-only" id="btnHeroWhatsApp" href="#" target="_blank" rel="noopener" style="display:none;">
             Falar no WhatsApp
@@ -1746,7 +1742,6 @@
     <div class="controls-top">
       <div class="nav-tabs" role="tablist">
         <button class="nav-tab active" data-tab="catalog" role="tab" type="button">Catálogo</button>
-        <button class="nav-tab" data-tab="collections" role="tab" type="button">Coleções</button>
       </div>
 
       <div class="segmented" id="priceModeGroup" role="group" aria-label="Exibição de preços">
@@ -2202,7 +2197,7 @@
     "logo": "assets/logo.jpg",
     "defaultPriceMode": "ambos",
     "includeEmojis": true,
-    "heroEyebrow": "Edição Especial • Nova Coleção",
+    "heroEyebrow": "",
     "heroTitle": "Graça e Elegância em cada Detalhe",
     "heroDesc": "Peças femininas com caimento impecável. Consulte valores no varejo e atacado diretamente pelo catálogo."
   },
@@ -2883,6 +2878,10 @@
         } else {
           heroWa.style.display = 'none';
           footWa.style.display = 'none';
+        }
+        const heroActionsEl = document.querySelector('.hero-actions');
+        if (heroActionsEl) {
+          heroActionsEl.style.display = (!clientMode || waDigits) ? '' : 'none';
         }
 
         const igRaw = getInstagramHandle();
@@ -3594,11 +3593,6 @@
           activeTab = tab.dataset.tab;
           renderAll();
         });
-      });
-
-      document.getElementById('btnClientSwitchTab').addEventListener('click', () => {
-        activeTab = 'collections';
-        renderAll();
       });
 
       document.querySelectorAll('#priceModeGroup button').forEach((btn) => {

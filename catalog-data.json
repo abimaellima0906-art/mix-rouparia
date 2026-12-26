@@ -7,7 +7,7 @@
     "logo": "assets/products/logo-loja-my4h6n2n-1-ay0pb.jpg",
     "defaultPriceMode": "ambos",
     "includeEmojis": true,
-    "heroEyebrow": "Edição Especial • Nova Coleção",
+    "heroEyebrow": "",
     "heroTitle": "Elegância atemporal em cada detalhe",
     "heroDesc": "Peças femininas com caimento impecável. Consulte valores no varejo e atacado diretamente pelo catálogo."
   },
@@ -703,5 +703,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:40:19.000Z"
+  "updatedAt": "2026-12-26T14:53:50.000Z"
 }
