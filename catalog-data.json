@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798294034895",
+      "name": "Blusa trança",
+      "category": "blusas",
+      "collectionId": "col_festas",
+      "retailPrice": 60,
+      "wholesalePrice": 48,
+      "fabric": "Crepe Larissa",
+      "size": "38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/blusa-tranca-my4hu5sr-1-7ehx1.jpg",
+        "assets/products/blusa-tranca-my4hu7kk-2-nz3ol.jpg"
+      ],
+      "createdAt": "2026-12-26T14:07:14.896Z"
+    },
+    {
       "id": "prod_1798293948941",
       "name": "Vestido Geovana",
       "category": "vestidos",
@@ -382,5 +401,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:06:00.706Z"
+  "updatedAt": "2026-12-26T14:07:19.251Z"
 }
