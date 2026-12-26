@@ -22,7 +22,7 @@
   ],
   "products": [
     {
-      "id": "prod_1798294464673",
+      "id": "prod_1798294494905",
       "name": "Vestido Líla",
       "category": "vestidos",
       "collectionId": "col_festas",
@@ -37,7 +37,7 @@
       "images": [
         "assets/products/vestido-lila-my4i3dey-1-n7unp.jpg"
       ],
-      "createdAt": "2026-12-26T14:14:24.674Z"
+      "createdAt": "2026-12-26T14:14:54.905Z"
     },
     {
       "id": "prod_1798294407002",
@@ -235,26 +235,6 @@
         "assets/products/conjunto-jolie-my4h6w54-5-4dymo.jpg"
       ],
       "createdAt": "2026-12-26T12:42:22.155Z"
-    },
-    {
-      "id": "prod_1798288883314",
-      "name": "Vestido Lays",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Alf. barbie",
-      "size": "Veste 38 ao 42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-lays-my4h6xel-1-16x20.jpg",
-        "assets/products/vestido-lays-my4h6yo4-2-qule4.jpg",
-        "assets/products/vestido-lays-my4h7039-3-giusg.jpg"
-      ],
-      "createdAt": "2026-12-26T12:41:23.317Z"
     },
     {
       "id": "prod_1798288828033",
@@ -497,5 +477,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:14:34.691Z"
+  "updatedAt": "2026-12-26T14:16:35.022Z"
 }
