@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T13:30:00.000Z",
+  "settings": {
+    "storeName": "Mix Rouparia",
+    "storeSubtitle": "Moda Feminina • Atacado & Varejo",
+    "instagram": "@mixrouparia",
+    "whatsapp": "",
+    "logo": "assets/logo.jpg",
+    "defaultPriceMode": "ambos",
+    "includeEmojis": true,
+    "heroEyebrow": "Edição Especial • Nova Coleção",
+    "heroTitle": "Graça e Elegância em cada Detalhe",
+    "heroDesc": "Peças femininas com caimento impecável. Consulte valores no varejo e atacado diretamente pelo catálogo."
+  },
+  "collections": [
+    {
+      "id": "col_festas",
+      "name": "Coleção Festas",
+      "subtitle": "Alfaiataria elegante • Edição especial",
+      "cover": "assets/products/vestido-anastacia-frente.jpg",
+      "createdAt": "2026-12-23T12:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_vestido_anastacia",
+      "name": "Vestido Anastácia",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alfaiataria Genova",
+      "size": "Único 40/42",
+      "colors": "Azul Marinho",
+      "notes": "Botões dourados laterais • Modelagem midi evasê",
+      "status": "disponivel",
+      "isFeatured": true,
+      "images": [
+        "assets/products/vestido-anastacia-frente.jpg",
+        "assets/products/vestido-anastacia-costas.jpg"
+      ],
+      "createdAt": "2026-12-23T12:00:00.000Z"
+    }
+  ]
+}
