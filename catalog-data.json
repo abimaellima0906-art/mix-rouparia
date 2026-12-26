@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798294129970",
+      "name": "*blusa Melissa   ⤴️ 💕*  → *varejo:*   R$  60,00  → *atacado:*  R$   48,00  → *Tecido:*  crepe Larissa  → *Tamanho: veste 38 ao 42",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 60,
+      "wholesalePrice": 48,
+      "fabric": "",
+      "size": "",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my4hw764-1-rm9zx.jpg",
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my4hw8od-2-vsm1v.jpg"
+      ],
+      "createdAt": "2026-12-26T14:08:49.973Z"
+    },
+    {
       "id": "prod_1798294034895",
       "name": "Blusa trança",
       "category": "blusas",
@@ -401,5 +420,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:07:19.251Z"
+  "updatedAt": "2026-12-26T14:08:53.858Z"
 }
