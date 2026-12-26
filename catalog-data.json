@@ -22,6 +22,24 @@
   ],
   "products": [
     {
+      "id": "prod_1798295105758",
+      "name": "Calça",
+      "category": "calcas",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Crepe alfaiataria",
+      "size": "38/40",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/calca-my4ih42w-1-symjl.jpg"
+      ],
+      "createdAt": "2026-12-26T14:25:05.761Z"
+    },
+    {
       "id": "prod_1798295027664",
       "name": "Macacão Aladim",
       "category": "macacao",
@@ -556,5 +574,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:23:54.080Z"
+  "updatedAt": "2026-12-26T14:25:07.719Z"
 }
