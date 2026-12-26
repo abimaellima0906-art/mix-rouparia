@@ -22,6 +22,28 @@
   ],
   "products": [
     {
+      "id": "prod_1798295329847",
+      "name": "Conjunto Aura",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Malha",
+      "size": "Veste 38/40",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-aura-my4ilx03-1-ty4br.jpg",
+        "assets/products/conjunto-aura-my4ilyjj-2-vwyvv.jpg",
+        "assets/products/conjunto-aura-my4im001-3-udbl2.jpg",
+        "assets/products/conjunto-aura-my4im1m5-4-igv1a.jpg",
+        "assets/products/conjunto-aura-my4im2ym-5-2j2c1.jpg"
+      ],
+      "createdAt": "2026-12-26T14:28:49.847Z"
+    },
+    {
       "id": "prod_1798295263678",
       "name": "Conjunto nozinho",
       "category": "conjuntos",
@@ -614,5 +636,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:27:50.928Z"
+  "updatedAt": "2026-12-26T14:28:59.234Z"
 }
