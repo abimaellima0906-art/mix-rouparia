@@ -517,6 +517,85 @@
       font-weight: 600;
     }
 
+    /* ===== Wholesale Info Banner (shown only on Atacado tab) ===== */
+    .wholesale-info {
+      background: linear-gradient(125deg, #F6EFE8 0%, #FFFFFF 55%, #EFE4DA 100%);
+      border: 1px solid var(--nude);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin: 0 0 14px;
+      animation: fadeSlideDown 0.2s ease;
+    }
+    .wholesale-info-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .wholesale-info-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .wholesale-no-exchange {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(163, 83, 71, 0.24);
+      color: var(--danger);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .wholesale-badges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .wholesale-pay-tile {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .wholesale-pay-pct {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--nude-deep);
+      line-height: 1;
+      font-variant-numeric: lining-nums;
+    }
+    .wholesale-pay-desc {
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .wholesale-rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+    .wholesale-rule-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wholesale-rule-row strong { color: var(--ink); }
+
     /* ===== Category & Collection Filters ===== */
     .filter-strip {
       display: flex;
@@ -1753,6 +1832,27 @@
 
     <!-- Catalog View -->
     <section id="viewCatalog">
+      <div id="wholesaleInfoBanner" class="wholesale-info" style="display:none;">
+        <div class="wholesale-info-head">
+          <span class="wholesale-info-title">Informações do Atacado</span>
+          <span class="wholesale-no-exchange">Não trocamos atacado</span>
+        </div>
+        <div class="wholesale-badges">
+          <div class="wholesale-pay-tile">
+            <div class="wholesale-pay-pct">20%</div>
+            <div class="wholesale-pay-desc">PIX ou Dinheiro</div>
+          </div>
+          <div class="wholesale-pay-tile">
+            <div class="wholesale-pay-pct">15%</div>
+            <div class="wholesale-pay-desc">Cartão até 2x sem juros</div>
+          </div>
+        </div>
+        <div class="wholesale-rules-list">
+          <div class="wholesale-rule-row"><span>🛍️</span><span>Mínimo <strong>05 peças</strong> variadas</span></div>
+          <div class="wholesale-rule-row"><span>💰</span><span>Valores de atacado e varejo no catálogo</span></div>
+          <div class="wholesale-rule-row"><span>🚚</span><span>Enviamos para todo o Brasil via <strong>excursão e Correios</strong></span></div>
+        </div>
+      </div>
       <div id="activeCollectionBanner" style="display:none;"></div>
       <div class="filter-strip no-scrollbar" id="categoryBar"></div>
       <div class="subfilter-row">
@@ -2919,6 +3019,10 @@
         document.querySelectorAll('#priceModeGroup button').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === activePriceMode);
         });
+        const wsBanner = document.getElementById('wholesaleInfoBanner');
+        if (wsBanner) {
+          wsBanner.style.display = activePriceMode === 'atacado' ? '' : 'none';
+        }
 
         // Tabs
         document.querySelectorAll('.nav-tab').forEach((tab) => {
