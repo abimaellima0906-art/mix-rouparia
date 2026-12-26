@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798293678216",
+      "name": "Vestido Isabel",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Crepe Larissa",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-isabel-my4hmilh-1-5tllr.jpg",
+        "assets/products/vestido-isabel-my4hmk4w-2-0s74d.jpg",
+        "assets/products/vestido-isabel-my4hmlju-3-nyq8p.jpg"
+      ],
+      "createdAt": "2026-12-26T14:01:18.217Z"
+    },
+    {
       "id": "prod_1798288942154",
       "name": "Conjunto Jolie",
       "category": "conjuntos",
@@ -304,5 +324,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T13:53:41.181Z"
+  "updatedAt": "2026-12-26T14:01:23.811Z"
 }
