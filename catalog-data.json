@@ -22,6 +22,24 @@
   ],
   "products": [
     {
+      "id": "prod_1798294864627",
+      "name": "Conjunto cascata malha",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha textura",
+      "size": "Veste do 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-cascata-malha-my4iby15-1-e1dbx.jpg"
+      ],
+      "createdAt": "2026-12-26T14:21:04.628Z"
+    },
+    {
       "id": "prod_1798294733665",
       "name": "Vestido Degagê",
       "category": "vestidos",
@@ -497,5 +515,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:18:59.385Z"
+  "updatedAt": "2026-12-26T14:21:06.813Z"
 }
