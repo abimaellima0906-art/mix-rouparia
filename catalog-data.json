@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798295177094",
+      "name": "Conjunto Cléa",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Crepe Larissa",
+      "size": "Único 38/40/42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-clea-my4iin4j-1-to9ge.jpg",
+        "assets/products/conjunto-clea-my4iiota-2-e9czf.jpg"
+      ],
+      "createdAt": "2026-12-26T14:26:17.094Z"
+    },
+    {
       "id": "prod_1798295105758",
       "name": "Calça",
       "category": "calcas",
@@ -574,5 +593,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:25:07.719Z"
+  "updatedAt": "2026-12-26T14:26:20.902Z"
 }
