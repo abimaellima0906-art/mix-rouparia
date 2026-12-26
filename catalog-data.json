@@ -22,6 +22,46 @@
   ],
   "products": [
     {
+      "id": "prod_1798293948941",
+      "name": "Vestido Geovana",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Crepe Líbano",
+      "size": "Único  40/42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-geovana-my4hsbi0-1-v70xu.jpg",
+        "assets/products/vestido-geovana-my4hsd7k-2-yrnix.jpg"
+      ],
+      "createdAt": "2026-12-26T14:05:48.942Z"
+    },
+    {
+      "id": "prod_1798293856205",
+      "name": "Vestido Anastácia",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alfaiataria Genova",
+      "size": "Único 40/42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-anastacia-my4hsejd-1-odnal.jpg",
+        "assets/products/vestido-anastacia-my4hsg1o-2-modos.jpg",
+        "assets/products/vestido-anastacia-my4hshec-3-6iu5v.jpg",
+        "assets/products/vestido-anastacia-my4hsizh-4-z2k9w.jpg"
+      ],
+      "createdAt": "2026-12-26T14:04:16.206Z"
+    },
+    {
       "id": "prod_1798293764617",
       "name": "Conjunto Nati",
       "category": "conjuntos",
@@ -342,5 +382,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:02:47.687Z"
+  "updatedAt": "2026-12-26T14:06:00.706Z"
 }
