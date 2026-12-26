@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798294733665",
+      "name": "Vestido Degagê",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 140,
+      "wholesalePrice": 112,
+      "fabric": "Crepe Barbie alfaiataria",
+      "size": "Úni. Veste do 40 ao 44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-degage-my4i94zg-1-7jx82.jpg",
+        "assets/products/vestido-degage-my4i96jh-2-za3ay.jpg",
+        "assets/products/vestido-degage-my4i97rj-3-dq0j7.jpg"
+      ],
+      "createdAt": "2026-12-26T14:18:53.666Z"
+    },
+    {
       "id": "prod_1798294494905",
       "name": "Vestido Líla",
       "category": "vestidos",
@@ -477,5 +497,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:16:35.022Z"
+  "updatedAt": "2026-12-26T14:18:59.385Z"
 }
