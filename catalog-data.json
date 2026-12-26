@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798295027664",
+      "name": "Macacão Aladim",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha suede",
+      "size": "36 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-aladim-my4ifftt-1-efo70.jpg",
+        "assets/products/macacao-aladim-my4ifhop-2-5rie1.jpg",
+        "assets/products/macacao-aladim-my4ifj14-3-nuxs7.jpg"
+      ],
+      "createdAt": "2026-12-26T14:23:47.664Z"
+    },
+    {
       "id": "prod_1798294962227",
       "name": "Pólo Tricô",
       "category": "vestidos",
@@ -536,5 +556,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:22:49.591Z"
+  "updatedAt": "2026-12-26T14:23:54.080Z"
 }
