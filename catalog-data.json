@@ -22,6 +22,27 @@
   ],
   "products": [
     {
+      "id": "prod_1798295263678",
+      "name": "Conjunto nozinho",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Malha ribana",
+      "size": "Veste do 42  ao 46",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-nozinho-my4ikhy1-1-96tdh.jpg",
+        "assets/products/conjunto-nozinho-my4ikjhm-2-8n9le.jpg",
+        "assets/products/conjunto-nozinho-my4ikkwq-3-onkp5.jpg",
+        "assets/products/conjunto-nozinho-my4ikm5v-4-z4ylb.jpg"
+      ],
+      "createdAt": "2026-12-26T14:27:43.679Z"
+    },
+    {
       "id": "prod_1798295177094",
       "name": "Conjunto Cléa",
       "category": "conjuntos",
@@ -593,5 +614,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:26:20.902Z"
+  "updatedAt": "2026-12-26T14:27:50.928Z"
 }
