@@ -22,6 +22,24 @@
   ],
   "products": [
     {
+      "id": "prod_1798293764617",
+      "name": "Conjunto Nati",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha suede canelado",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-nati-my4hod96-1-jxjxt.jpg"
+      ],
+      "createdAt": "2026-12-26T14:02:44.617Z"
+    },
+    {
       "id": "prod_1798293678216",
       "name": "Vestido Isabel",
       "category": "vestidos",
@@ -324,5 +342,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:01:23.811Z"
+  "updatedAt": "2026-12-26T14:02:47.687Z"
 }
