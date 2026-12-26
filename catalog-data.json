@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798294199025",
+      "name": "Tubinho",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Malha santorini",
+      "size": "Único 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/tubinho-my4hxog4-1-2wjg0.jpg",
+        "assets/products/tubinho-my4hxqb0-2-l9hns.jpg"
+      ],
+      "createdAt": "2026-12-26T14:09:59.028Z"
+    },
+    {
       "id": "prod_1798294129970",
       "name": "*blusa Melissa   ⤴️ 💕*  → *varejo:*   R$  60,00  → *atacado:*  R$   48,00  → *Tecido:*  crepe Larissa  → *Tamanho: veste 38 ao 42",
       "category": "vestidos",
@@ -420,5 +439,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:08:53.858Z"
+  "updatedAt": "2026-12-26T14:10:03.189Z"
 }
