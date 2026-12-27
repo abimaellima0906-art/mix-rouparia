@@ -669,10 +669,40 @@
       text-underline-offset: 4px;
       text-decoration-thickness: 1.5px;
     }
+    .results-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .results-count {
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
+    }
+    .btn-copy-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-copy-search:hover {
+      background: var(--sand);
+      border-color: var(--nude);
+      color: var(--ink);
+    }
+    .btn-copy-search.copied {
+      background: var(--sage-soft);
+      border-color: rgba(61, 106, 82, 0.45);
+      color: var(--sage);
     }
 
     /* ===== Product Grid ===== */
@@ -2030,7 +2060,13 @@
       <div class="filter-strip no-scrollbar" id="categoryBar"></div>
       <div class="subfilter-row">
         <div class="collection-links no-scrollbar" id="collectionFilterBar"></div>
-        <div class="results-count" id="resultsCount"></div>
+        <div class="results-meta">
+          <div class="results-count" id="resultsCount"></div>
+          <button type="button" class="btn-copy-search" id="btnCopyFilterLink" style="display:none;" title="Copiar link desta pesquisa ou filtro">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Copiar link</span>
+          </button>
+        </div>
       </div>
       <div id="catalogGridContainer"></div>
 
@@ -2270,8 +2306,9 @@
 
         <div class="form-grid">
           <div class="field">
-            <label for="pfColors">Cores (opcional)</label>
-            <input type="text" id="pfColors" placeholder="Ex: Azul Marinho" />
+            <label for="pfColors">Cores (opcional — ajuda na busca por cor)</label>
+            <input type="text" id="pfColors" placeholder="Ex: Amarelo, Preto, Azul Marinho" />
+            <div class="chip-picker" id="pfColorChips"></div>
           </div>
           <div class="field">
             <label for="pfStatus">Disponibilidade</label>
@@ -2621,6 +2658,7 @@
         { id: 'macacao', label: 'Macacão' },
       ];
       const SIZE_QUICK_OPTIONS = ['P', 'M', 'G', 'GG', 'Único', 'Único 40/42', '36/38', '38/40', '42/44'];
+      const COLOR_QUICK_OPTIONS = ['Preto', 'Branco', 'Off-white', 'Bege', 'Nude', 'Marrom', 'Amarelo', 'Azul', 'Azul Marinho', 'Verde', 'Rosa', 'Vermelho', 'Vinho', 'Lilás', 'Roxo', 'Laranja', 'Cinza', 'Estampado'];
 
       function readSeed() {
         try {
@@ -2991,7 +3029,7 @@
               collections: Array.isArray(remote.collections) ? remote.collections : [],
               products: remote.products,
             };
-            activePriceMode = state.settings.defaultPriceMode || 'ambos';
+            if (!initModo) activePriceMode = state.settings.defaultPriceMode || 'ambos';
             renderAll();
           } else {
             // Admin mode: protect any unpublished pieces saved in this browser!
@@ -3009,7 +3047,7 @@
                 collections: Array.isArray(remote.collections) ? remote.collections : [],
                 products: remote.products,
               };
-              activePriceMode = state.settings.defaultPriceMode || 'ambos';
+              if (!initModo) activePriceMode = state.settings.defaultPriceMode || 'ambos';
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
               syncStatus = getGhToken() ? 'synced' : 'disconnected';
               renderAll();
@@ -3252,16 +3290,79 @@
         if (!anyOpen) document.body.style.overflow = '';
       }
 
-      // ===== Filtering =====
+      // ===== Filtering & Shareable Search URL =====
+      function normText(s) {
+        return String(s || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().trim();
+      }
+
+      function matchesSizeNumber(sizeText, targetNum) {
+        const s = normText(sizeText);
+        if (!s) return false;
+        // Match explicit ranges like "38 ao 42", "42 a 46", "36-42", "36/42/44"
+        const rangeRegex = /(\d{2})\s*(?:ao|a|ate|até|-|–)\s*(\d{2})(?:\s*\/\s*(\d{2}))?/g;
+        let m;
+        while ((m = rangeRegex.exec(s)) !== null) {
+          const lo = parseInt(m[1], 10);
+          const hi = parseInt(m[3] || m[2], 10);
+          if (lo <= hi && targetNum >= lo && targetNum <= hi) return true;
+        }
+        // Match explicit number tokens (e.g. "44", "40/42/44", "G42/44")
+        const tokens = s.match(/\d{2}/g) || [];
+        return tokens.some((t) => parseInt(t, 10) === targetNum);
+      }
+
+      function buildCurrentFilterUrl() {
+        if (!window.location.protocol.startsWith('http')) return window.location.href;
+        const u = new URL(window.location.href);
+        const keepAdmin = u.searchParams.get('admin') === '1';
+        const keepPeca = u.searchParams.get('peca');
+        const keepFoto = u.searchParams.get('foto');
+        u.search = '';
+        if (keepAdmin) u.searchParams.set('admin', '1');
+        if (searchQuery.trim()) u.searchParams.set('busca', searchQuery.trim());
+        if (selectedCategory) u.searchParams.set('categoria', selectedCategory);
+        if (selectedCollectionId) u.searchParams.set('colecao', selectedCollectionId);
+        if (activePriceMode && activePriceMode !== (state.settings.defaultPriceMode || 'ambos')) {
+          u.searchParams.set('modo', activePriceMode);
+        }
+        if (keepPeca) u.searchParams.set('peca', keepPeca);
+        if (keepFoto) u.searchParams.set('foto', keepFoto);
+        return u.toString();
+      }
+
+      function hasActiveFilter() {
+        return Boolean(
+          searchQuery.trim() ||
+          selectedCategory ||
+          selectedCollectionId ||
+          (activePriceMode && activePriceMode !== (state.settings.defaultPriceMode || 'ambos'))
+        );
+      }
+
+      function syncFiltersToUrl() {
+        if (!window.history || !window.history.replaceState || !window.location.protocol.startsWith('http')) return;
+        const nextUrl = buildCurrentFilterUrl();
+        if (nextUrl !== window.location.href) {
+          const u = new URL(nextUrl);
+          window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+        }
+      }
+
       function getFilteredProducts() {
-        const q = searchQuery.trim().toLowerCase();
+        const q = normText(searchQuery);
+        const isSizeQuery = /^(3[2468]|4[02468]|5[0246])$/.test(q);
+        const targetSize = isSizeQuery ? parseInt(q, 10) : null;
         return state.products.filter((p) => {
           if (selectedCategory && p.category !== selectedCategory) return false;
           if (selectedCollectionId && p.collectionId !== selectedCollectionId) return false;
           if (q) {
             const col = collectionById(p.collectionId);
-            const hay = [p.name, p.fabric, p.size, p.colors, catLabel(p.category), col ? col.name : '', p.notes].join(' ').toLowerCase();
-            if (!hay.includes(q)) return false;
+            const hay = normText([p.name, p.fabric, p.size, p.colors, catLabel(p.category), col ? col.name : '', p.notes].join(' '));
+            const textMatch = hay.includes(q);
+            const sizeMatch = isSizeQuery && matchesSizeNumber(p.size, targetSize);
+            if (!textMatch && !sizeMatch) return false;
           }
           return true;
         }).sort((a, b) => {
@@ -3355,6 +3456,7 @@
         renderCatalogGrid();
         renderCollectionsView();
         renderSyncBar();
+        syncFiltersToUrl();
       }
 
       function renderCategories() {
@@ -3377,6 +3479,7 @@
             selectedCategory = btn.dataset.cat || null;
             renderCategories();
             renderCatalogGrid();
+            syncFiltersToUrl();
           });
         });
       }
@@ -3434,6 +3537,8 @@
       function renderCatalogGrid() {
         const products = getFilteredProducts();
         document.getElementById('resultsCount').textContent = `${products.length} ${products.length === 1 ? 'peça' : 'peças'}`;
+        const copyFilterBtn = document.getElementById('btnCopyFilterLink');
+        if (copyFilterBtn) copyFilterBtn.style.display = hasActiveFilter() ? 'inline-flex' : 'none';
         const container = document.getElementById('catalogGridContainer');
 
         if (!products.length) {
@@ -3716,6 +3821,7 @@
 
         renderFormCategories();
         renderFormSizeChips();
+        renderFormColorChips();
         populateCollectionSelect(isEdit ? existing.collectionId : (defaultCollectionId || (state.collections[0] ? state.collections[0].id : '')));
         renderFormPhotos();
         openModal('pieceFormModal');
@@ -3730,6 +3836,30 @@
           b.addEventListener('click', () => {
             formCategory = b.dataset.fcat;
             renderFormCategories();
+          });
+        });
+      }
+
+      function renderFormColorChips() {
+        const raw = document.getElementById('pfColors').value;
+        const selected = new Set(
+          raw.split(/[,;/]+/).map((s) => normText(s)).filter(Boolean)
+        );
+        const wrap = document.getElementById('pfColorChips');
+        if (!wrap) return;
+        wrap.innerHTML = COLOR_QUICK_OPTIONS.map((c) => `
+          <button type="button" class="mini-chip ${selected.has(normText(c)) ? 'active' : ''}" data-clr="${esc(c)}">${esc(c)}</button>
+        `).join('');
+        wrap.querySelectorAll('[data-clr]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const color = b.dataset.clr;
+            const list = document.getElementById('pfColors').value
+              .split(/[,;/]+/).map((s) => s.trim()).filter(Boolean);
+            const idx = list.findIndex((x) => normText(x) === normText(color));
+            if (idx >= 0) list.splice(idx, 1);
+            else list.push(color);
+            document.getElementById('pfColors').value = list.join(', ');
+            renderFormColorChips();
           });
         });
       }
@@ -4007,7 +4137,15 @@
       document.getElementById('btnClearSearch').addEventListener('click', () => {
         searchQuery = '';
         document.getElementById('searchInput').value = '';
-        renderCatalogGrid();
+        renderAll();
+      });
+      document.getElementById('btnCopyFilterLink').addEventListener('click', () => {
+        const url = buildCurrentFilterUrl();
+        const label = searchQuery.trim()
+          ? `Link da busca "${searchQuery.trim()}" copiado!`
+          : 'Link do filtro copiado!';
+        copyText(url, label);
+        flashCopiedButton(document.getElementById('btnCopyFilterLink'));
       });
 
       document.querySelectorAll('.nav-tab').forEach((tab) => {
@@ -4110,6 +4248,7 @@
       // Piece Form
       document.getElementById('btnSavePiece').addEventListener('click', savePiece);
       document.getElementById('pfSize').addEventListener('input', renderFormSizeChips);
+      document.getElementById('pfColors').addEventListener('input', renderFormColorChips);
       document.getElementById('btnInlineNewCollection').addEventListener('click', () => {
         openCollectionForm(null, (created) => populateCollectionSelect(created.id));
       });
@@ -4437,8 +4576,27 @@
         }
       });
 
-      renderAll();
       const urlParams = new URLSearchParams(window.location.search);
+      const initBusca = urlParams.get('busca') || urlParams.get('q') || '';
+      const initCat = urlParams.get('categoria') || '';
+      const initCol = urlParams.get('colecao') || '';
+      const initModo = urlParams.get('modo') || '';
+      if (initBusca.trim()) {
+        searchQuery = initBusca.trim();
+        document.getElementById('searchInput').value = searchQuery;
+        document.getElementById('searchDrawer').classList.add('open');
+        document.getElementById('btnToggleSearch').classList.add('active');
+      }
+      if (initCat && CATEGORIES.some((c) => c.id === initCat)) {
+        selectedCategory = initCat;
+      }
+      if (initCol) {
+        selectedCollectionId = initCol;
+      }
+      if (initModo === 'varejo' || initModo === 'atacado' || initModo === 'ambos') {
+        activePriceMode = initModo;
+      }
+      renderAll();
       const deepLinkPiece = urlParams.get('peca');
       const deepLinkFotoNum = parseInt(urlParams.get('foto') || '1', 10);
       const deepLinkFotoIdx = Number.isFinite(deepLinkFotoNum) && deepLinkFotoNum > 0 ? deepLinkFotoNum - 1 : 0;
