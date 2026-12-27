@@ -2183,7 +2183,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>
         </button>
         <div class="detail-footer-actions">
-          <button class="btn btn-outline btn-sm btn-copy-icon" id="btnDetailCopy" type="button" title="Copiar foto e descrição" aria-label="Copiar foto e descrição">
+          <button class="btn btn-outline btn-sm btn-copy-icon" id="btnDetailCopy" type="button" title="Copiar informações e link da peça" aria-label="Copiar informações e link da peça">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span class="copy-btn-label">Copiar</span>
           </button>
@@ -3199,40 +3199,10 @@
       function copyItemPhotoAndText(item, photoIdx = 0, btnEl = null) {
         if (!item) return;
         const caption = buildCaption(item);
-        const imgs = item.images && item.images.length ? item.images : [];
-        const safeIdx = imgs.length ? Math.min(Math.max(0, photoIdx), imgs.length - 1) : 0;
-        const rawSrc = imgs.length ? resolveImgSrc(imgs[safeIdx]) : '';
-        const link = getPieceShareUrl(item);
-        const fallbackMsg = link ? (caption + '\n\n📸 *Ver foto:* ' + link) : caption;
-
-        if (!rawSrc || !navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof ClipboardItem === 'undefined') {
-          copyText(fallbackMsg, link ? `Descrição e link da foto de "${item.name}" copiados!` : `Descrição de "${item.name}" copiada!`);
-          flashCopiedButton(btnEl);
-          return;
-        }
-
-        const pngBlobPromise = imageSrcToPngBlob(rawSrc);
-        const textBlob = new Blob([caption], { type: 'text/plain' });
-
-        try {
-          navigator.clipboard.write([
-            new ClipboardItem({
-              'image/png': pngBlobPromise,
-              'text/plain': textBlob,
-            }),
-          ]).then(() => {
-            flashCopiedButton(btnEl);
-            showToast(`Foto e descrição de "${item.name}" copiadas!`);
-          }).catch(() => {
-            // Some mobile browsers only accept 1 MIME type inside ClipboardItem:
-            // fallback cleanly to description + direct photo link so no info is lost!
-            copyText(fallbackMsg, link ? `Descrição e link da foto de "${item.name}" copiados!` : `Descrição de "${item.name}" copiada!`);
-            flashCopiedButton(btnEl);
-          });
-        } catch (err) {
-          copyText(fallbackMsg, link ? `Descrição e link da foto de "${item.name}" copiados!` : `Descrição de "${item.name}" copiada!`);
-          flashCopiedButton(btnEl);
-        }
+        const link = getPieceShareUrl(item, photoIdx);
+        const msg = link ? (caption + '\n\n🔗 *Ver peça:* ' + link) : caption;
+        copyText(msg, link ? `Informações e link de "${item.name}" copiados!` : `Informações de "${item.name}" copiadas!`);
+        flashCopiedButton(btnEl);
       }
 
       function copyText(text, okMsg = 'Copiado!') {
@@ -3270,6 +3240,14 @@
 
       function closeModal(id) {
         document.getElementById(id).classList.remove('open');
+        if (id === 'detailModal' && window.history && window.history.replaceState && window.location.protocol.startsWith('http')) {
+          const u = new URL(window.location.href);
+          if (u.searchParams.has('peca') || u.searchParams.has('foto')) {
+            u.searchParams.delete('peca');
+            u.searchParams.delete('foto');
+            window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+          }
+        }
         const anyOpen = document.querySelector('.modal-backdrop.open');
         if (!anyOpen) document.body.style.overflow = '';
       }
@@ -3535,7 +3513,7 @@
               ${img ? `<img src="${resolveImgSrc(img)}" alt="${esc(p.name)}" loading="lazy" />` : `<div class="card-placeholder"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>`}
               ${badge}
               ${p.images && p.images.length > 1 ? `<span class="photo-count"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 21h10a4 4 0 0 0 4-4V7"/></svg>${p.images.length}</span>` : ''}
-              <button class="card-quick-copy" data-id="${esc(p.id)}" type="button" title="Copiar foto e descrição">
+              <button class="card-quick-copy" data-id="${esc(p.id)}" type="button" title="Copiar informações e link da peça">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
             </div>
@@ -3606,9 +3584,9 @@
       }
 
       // ===== Detail Modal =====
-      function openDetail(productId) {
+      function openDetail(productId, initialImgIdx = 0) {
         detailProductId = productId;
-        detailImgIdx = 0;
+        detailImgIdx = Math.max(0, Number(initialImgIdx) || 0);
         renderDetailContent();
         openModal('detailModal');
       }
@@ -4207,11 +4185,11 @@
       function openInstagramDirectChat(item) {
         const handle = getInstagramHandle();
         const caption = buildCaption(item);
-        const link = getPieceShareUrl(item);
+        const link = getPieceShareUrl(item, detailProductId === item.id ? detailImgIdx : 0);
         const lines = ['Olá! Gostaria de atendimento sobre esta peça:', '', caption];
         if (link) {
           lines.push('');
-          lines.push('📸 *Ver foto:* ' + link);
+          lines.push('🔗 *Ver peça:* ' + link);
         }
         const msg = lines.join('\n');
         copyText(msg, `Descrição copiada! Cole no Direct da @${handle}`);
@@ -4244,12 +4222,15 @@
         }
       }
 
-      function getPieceShareUrl(item) {
+      function getPieceShareUrl(item, photoIdx = 0) {
         if (!window.location.protocol.startsWith('http')) return '';
         const u = new URL(window.location.href);
         u.search = '';
         u.hash = '';
         u.searchParams.set('peca', item.id);
+        if (photoIdx > 0) {
+          u.searchParams.set('foto', String(photoIdx + 1));
+        }
         return u.toString();
       }
 
@@ -4263,10 +4244,10 @@
         }
         lines.push(caption);
         if (includeLink) {
-          const link = getPieceShareUrl(item);
+          const link = getPieceShareUrl(item, detailProductId === item.id ? detailImgIdx : 0);
           if (link) {
             lines.push('');
-            lines.push('📸 *Ver foto:* ' + link);
+            lines.push('🔗 *Ver peça:* ' + link);
           }
         }
         return lines.join('\n');
@@ -4331,7 +4312,7 @@
 
       function shareFileWithCaption(item) {
         const file = getSelectedShareFile(item);
-        const msg = buildWhatsAppMessage(item, false);
+        const msg = buildWhatsAppMessage(item, true);
         if (!canNativeShareFile(file)) {
           openWaTextFallback(item);
           return;
@@ -4457,13 +4438,16 @@
       });
 
       renderAll();
-      const deepLinkPiece = new URLSearchParams(window.location.search).get('peca');
+      const urlParams = new URLSearchParams(window.location.search);
+      const deepLinkPiece = urlParams.get('peca');
+      const deepLinkFotoNum = parseInt(urlParams.get('foto') || '1', 10);
+      const deepLinkFotoIdx = Number.isFinite(deepLinkFotoNum) && deepLinkFotoNum > 0 ? deepLinkFotoNum - 1 : 0;
       if (deepLinkPiece && state.products.some((p) => p.id === deepLinkPiece)) {
-        openDetail(deepLinkPiece);
+        openDetail(deepLinkPiece, deepLinkFotoIdx);
       }
       fetchPublishedCatalog().then(() => {
         if (deepLinkPiece && !document.getElementById('detailModal').classList.contains('open')) {
-          if (state.products.some((p) => p.id === deepLinkPiece)) openDetail(deepLinkPiece);
+          if (state.products.some((p) => p.id === deepLinkPiece)) openDetail(deepLinkPiece, deepLinkFotoIdx);
         }
       });
     })();
