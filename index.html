@@ -1116,6 +1116,81 @@
       .size-unit-hide { display: none; }
     }
 
+    /* ===== Exchange Policy Section (below size chart) ===== */
+    .policy-section {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .policy-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .policy-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--nude-deep);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .policy-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .policy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+    .policy-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .policy-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .policy-closing {
+      margin: 14px 0 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--nude-deep);
+      line-height: 1.25;
+    }
+    @media (max-width: 400px) {
+      .policy-section { padding: 18px 14px 16px; }
+      .policy-list li { font-size: 12.5px; padding: 9px 2px; }
+    }
+
     /* ===== Empty State ===== */
     .empty-state {
       text-align: center;
@@ -1997,6 +2072,44 @@
           </tbody>
         </table>
         <p class="size-chart-note">Medidas em centímetros (cm). Podem variar levemente conforme o tecido e a modelagem da peça.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="policyTitle">
+        <div class="policy-head">
+          <div class="policy-eyebrow">Atendimento On-line</div>
+          <h3 class="policy-title" id="policyTitle">Política de Troca</h3>
+        </div>
+        <ul class="policy-list">
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span><strong>7 dias</strong> para trocas 🗓️</span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Mantendo a <strong>etiqueta</strong> 🏷️</span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span><strong>Sem marcas</strong> de uso 👗</span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Caso não queira vir trocar na loja, pode efetuar a troca por entrega <em>(pagando a taxa de entrega)</em></span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span><strong>Não fazemos retrocas</strong></span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span><strong>Não trocamos</strong> coleção antiga por coleção nova</span>
+          </li>
+          <li>
+            <span class="policy-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span><strong>Não trocamos</strong> branco, xadrez, renda ou peças brilhosas</span>
+          </li>
+        </ul>
+        <p class="policy-closing">Será sempre um prazer te atender 🥰</p>
       </section>
     </section>
 
