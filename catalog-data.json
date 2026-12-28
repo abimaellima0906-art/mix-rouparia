@@ -22,6 +22,24 @@
   ],
   "products": [
     {
+      "id": "prod_1798457275936",
+      "name": "Vestido Meire",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha suede",
+      "size": "Veste do 40 ao 44",
+      "colors": "Preto",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-meire-my770ze5-1-13czp.jpg"
+      ],
+      "createdAt": "2026-12-28T11:27:55.942Z"
+    },
+    {
       "id": "prod_1798295468236",
       "name": "Macacão Marília",
       "category": "macacao",
@@ -703,5 +721,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-26T14:53:50.000Z"
+  "updatedAt": "2026-12-28T11:27:58.029Z"
 }
