@@ -22,6 +22,29 @@
   ],
   "products": [
     {
+      "id": "prod_1798457786592",
+      "name": "Vestido Ingrid",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alfaiataria barbie",
+      "size": "Veste 38/40",
+      "colors": "Rosa e amarelo",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-ingrid-my77bxfr-1-eksue.jpg",
+        "assets/products/vestido-ingrid-my77bz0t-2-7d7yj.jpg",
+        "assets/products/vestido-ingrid-my77c0ot-3-qs31u.jpg",
+        "assets/products/vestido-ingrid-my77c26o-4-dxd0s.jpg",
+        "assets/products/vestido-ingrid-my77c3kq-5-shp8q.jpg",
+        "assets/products/vestido-ingrid-my77c50p-6-bb7q6.jpg"
+      ],
+      "createdAt": "2026-12-28T11:36:26.595Z"
+    },
+    {
       "id": "prod_1798457611418",
       "name": "Conjunto Juliana",
       "category": "conjuntos",
@@ -779,5 +802,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:33:33.589Z"
+  "updatedAt": "2026-12-28T11:36:38.106Z"
 }
