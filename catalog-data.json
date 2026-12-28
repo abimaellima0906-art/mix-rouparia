@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798457531930",
+      "name": "Vestido Nina",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 90,
+      "wholesalePrice": 72,
+      "fabric": "Malha suede",
+      "size": "Veste do 40 ao 44",
+      "colors": "Amarelo",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-nina-my776gxg-1-25ywb.jpg",
+        "assets/products/vestido-nina-my776j49-2-1uyjc.jpg",
+        "assets/products/vestido-nina-my776kz1-3-84c29.jpg"
+      ],
+      "createdAt": "2026-12-28T11:32:11.930Z"
+    },
+    {
       "id": "prod_1798457441826",
       "name": "Macacão Lupíta",
       "category": "macacao",
@@ -741,5 +761,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:30:48.316Z"
+  "updatedAt": "2026-12-28T11:32:19.222Z"
 }
