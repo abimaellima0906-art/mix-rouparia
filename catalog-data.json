@@ -89,8 +89,8 @@
       "name": "Macacão Sara",
       "category": "macacao",
       "collectionId": "col_festas",
-      "retailPrice": 120,
-      "wholesalePrice": 96,
+      "retailPrice": 130,
+      "wholesalePrice": 104,
       "fabric": "Alfaiataria Genova",
       "size": "40/42",
       "colors": "Beringela, verde e azul",
@@ -754,5 +754,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T12:21:29.075Z"
+  "updatedAt": "2026-12-28T12:57:31.021Z"
 }
