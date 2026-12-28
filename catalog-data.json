@@ -22,6 +22,30 @@
   ],
   "products": [
     {
+      "id": "prod_1798457863279",
+      "name": "Macacão Sara",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 120,
+      "wholesalePrice": 96,
+      "fabric": "Alfaiataria Genova",
+      "size": "40/42",
+      "colors": "Beringela, verde e azul",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-sara-my77dkm5-1-vpsyf.jpg",
+        "assets/products/macacao-sara-my77dmc1-2-3tikw.jpg",
+        "assets/products/macacao-sara-my77dnsg-3-aqah1.jpg",
+        "assets/products/macacao-sara-my77dpia-4-u86wa.jpg",
+        "assets/products/macacao-sara-my77dqql-5-wx2b2.jpg",
+        "assets/products/macacao-sara-my77ds1x-6-xn7j1.jpg",
+        "assets/products/macacao-sara-my77dtki-7-kj4t4.jpg"
+      ],
+      "createdAt": "2026-12-28T11:37:43.281Z"
+    },
+    {
       "id": "prod_1798457786592",
       "name": "Vestido Ingrid",
       "category": "vestidos",
@@ -802,5 +826,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:36:38.106Z"
+  "updatedAt": "2026-12-28T11:37:56.959Z"
 }
