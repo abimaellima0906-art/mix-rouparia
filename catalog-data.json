@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798457441826",
+      "name": "Macacão Lupíta",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Alfaiat. Genova",
+      "size": "Veste do 40 ao 44",
+      "colors": "Rosa, verde e beringela",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-lupita-my774jeu-1-ebvwk.jpg",
+        "assets/products/macacao-lupita-my774l5i-2-t30tk.jpg",
+        "assets/products/macacao-lupita-my774mqf-3-mjvbl.jpg"
+      ],
+      "createdAt": "2026-12-28T11:30:41.830Z"
+    },
+    {
       "id": "prod_1798457275936",
       "name": "Vestido Meire",
       "category": "vestidos",
@@ -721,5 +741,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:27:58.029Z"
+  "updatedAt": "2026-12-28T11:30:48.316Z"
 }
