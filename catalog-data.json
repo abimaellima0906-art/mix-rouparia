@@ -22,96 +22,7 @@
   ],
   "products": [
     {
-      "id": "prod_1798457963282",
-      "name": "Conjunto Camile",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 140,
-      "wholesalePrice": 112,
-      "fabric": "Crepe invicto bordado",
-      "size": "P36/38 e M40",
-      "colors": "Rosa e azul",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-camile-my77fpri-1-mid2r.jpg",
-        "assets/products/conjunto-camile-my77fr8t-2-z1nq0.jpg",
-        "assets/products/conjunto-camile-my77fsq3-3-ix6ja.jpg",
-        "assets/products/conjunto-camile-my77fu90-4-lqvtk.jpg",
-        "assets/products/conjunto-camile-my77fvwo-5-mje7p.jpg",
-        "assets/products/conjunto-camile-my77fxep-6-3yq77.jpg",
-        "assets/products/conjunto-camile-my77fywt-7-b78an.jpg"
-      ],
-      "createdAt": "2026-12-28T11:39:23.283Z"
-    },
-    {
-      "id": "prod_1798457863279",
-      "name": "Macacão Sara",
-      "category": "macacao",
-      "collectionId": "col_festas",
-      "retailPrice": 120,
-      "wholesalePrice": 96,
-      "fabric": "Alfaiataria Genova",
-      "size": "40/42",
-      "colors": "Beringela, verde e azul",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/macacao-sara-my77dkm5-1-vpsyf.jpg",
-        "assets/products/macacao-sara-my77dmc1-2-3tikw.jpg",
-        "assets/products/macacao-sara-my77dnsg-3-aqah1.jpg",
-        "assets/products/macacao-sara-my77dpia-4-u86wa.jpg",
-        "assets/products/macacao-sara-my77dqql-5-wx2b2.jpg",
-        "assets/products/macacao-sara-my77ds1x-6-xn7j1.jpg",
-        "assets/products/macacao-sara-my77dtki-7-kj4t4.jpg"
-      ],
-      "createdAt": "2026-12-28T11:37:43.281Z"
-    },
-    {
-      "id": "prod_1798457786592",
-      "name": "Vestido Ingrid",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Alfaiataria barbie",
-      "size": "Veste 38/40",
-      "colors": "Rosa e amarelo",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-ingrid-my77bxfr-1-eksue.jpg",
-        "assets/products/vestido-ingrid-my77bz0t-2-7d7yj.jpg",
-        "assets/products/vestido-ingrid-my77c0ot-3-qs31u.jpg",
-        "assets/products/vestido-ingrid-my77c26o-4-dxd0s.jpg",
-        "assets/products/vestido-ingrid-my77c3kq-5-shp8q.jpg",
-        "assets/products/vestido-ingrid-my77c50p-6-bb7q6.jpg"
-      ],
-      "createdAt": "2026-12-28T11:36:26.595Z"
-    },
-    {
-      "id": "prod_1798457611418",
-      "name": "Conjunto Juliana",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Crepe Líbano",
-      "size": "Úni 38 ao 42",
-      "colors": "Bege",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-juliana-my77868y-1-g333i.jpg"
-      ],
-      "createdAt": "2026-12-28T11:33:31.418Z"
-    },
-    {
-      "id": "prod_1798457531930",
+      "id": "prod_1798458442440",
       "name": "Vestido Nina",
       "category": "vestidos",
       "collectionId": "col_festas",
@@ -124,49 +35,102 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/vestido-nina-my776gxg-1-25ywb.jpg",
-        "assets/products/vestido-nina-my776j49-2-1uyjc.jpg",
-        "assets/products/vestido-nina-my776kz1-3-84c29.jpg"
+        "assets/products/vestido-nina-my77vwdy-1-mscmi.jpg",
+        "assets/products/vestido-nina-my77vy0o-2-tgugt.jpg",
+        "assets/products/vestido-nina-my77vzip-3-azu0h.jpg",
+        "assets/products/vestido-nina-my77w16d-4-gt6ui.jpg"
       ],
-      "createdAt": "2026-12-28T11:32:11.930Z"
+      "createdAt": "2026-12-28T11:47:22.440Z"
     },
     {
-      "id": "prod_1798457441826",
-      "name": "Macacão Lupíta",
-      "category": "macacao",
+      "id": "prod_1798458374367",
+      "name": "Conjunto Juliana",
+      "category": "conjuntos",
       "collectionId": "col_festas",
-      "retailPrice": 130,
-      "wholesalePrice": 104,
-      "fabric": "Alfaiat. Genova",
-      "size": "Veste do 40 ao 44",
-      "colors": "Rosa, verde e beringela",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Crepe Líbano",
+      "size": "Úni 38 ao 42",
+      "colors": "Bege",
       "notes": "",
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/macacao-lupita-my774jeu-1-ebvwk.jpg",
-        "assets/products/macacao-lupita-my774l5i-2-t30tk.jpg",
-        "assets/products/macacao-lupita-my774mqf-3-mjvbl.jpg"
+        "assets/products/conjunto-juliana-my77w2r9-1-i8jxx.jpg",
+        "assets/products/conjunto-juliana-my77w49e-2-m9hln.jpg"
       ],
-      "createdAt": "2026-12-28T11:30:41.830Z"
+      "createdAt": "2026-12-28T11:46:14.367Z"
     },
     {
-      "id": "prod_1798457275936",
-      "name": "Vestido Meire",
+      "id": "prod_1798458337086",
+      "name": "Vestido Ingrid",
       "category": "vestidos",
       "collectionId": "col_festas",
-      "retailPrice": 90,
-      "wholesalePrice": 72,
-      "fabric": "Malha suede",
-      "size": "Veste do 40 ao 44",
-      "colors": "Preto",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alfaiataria barbie",
+      "size": "Veste 38/40",
+      "colors": "Rosa e amarelo",
       "notes": "",
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/vestido-meire-my770ze5-1-13czp.jpg"
+        "assets/products/vestido-ingrid-my77w5rf-1-gwdol.jpg",
+        "assets/products/vestido-ingrid-my77w79e-2-9vb2r.jpg",
+        "assets/products/vestido-ingrid-my77w8lt-3-8uru6.jpg",
+        "assets/products/vestido-ingrid-my77w9xq-4-zam3l.jpg",
+        "assets/products/vestido-ingrid-my77wbaj-5-l9yjd.jpg",
+        "assets/products/vestido-ingrid-my77wcrl-6-rfg75.jpg"
       ],
-      "createdAt": "2026-12-28T11:27:55.942Z"
+      "createdAt": "2026-12-28T11:45:37.088Z"
+    },
+    {
+      "id": "prod_1798458199986",
+      "name": "Macacão Sara",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 120,
+      "wholesalePrice": 96,
+      "fabric": "Alfaiataria Genova",
+      "size": "40/42",
+      "colors": "Beringela, verde e azul",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-sara-my77webp-1-8llo0.jpg",
+        "assets/products/macacao-sara-my77wfo5-2-k385g.jpg",
+        "assets/products/macacao-sara-my77wgwh-3-4pgdc.jpg",
+        "assets/products/macacao-sara-my77wiek-4-04ewu.jpg",
+        "assets/products/macacao-sara-my77wjs5-5-jy682.jpg",
+        "assets/products/macacao-sara-my77wla2-6-k83wv.jpg",
+        "assets/products/macacao-sara-my77wmqy-7-egpwi.jpg"
+      ],
+      "createdAt": "2026-12-28T11:43:19.987Z"
+    },
+    {
+      "id": "prod_1798458076966",
+      "name": "Conjunto Camile",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 140,
+      "wholesalePrice": 112,
+      "fabric": "Crepe invicto bordado",
+      "size": "P36/38 e M40",
+      "colors": "Rosa e azul",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-camile-my77wobw-1-yp8gw.jpg",
+        "assets/products/conjunto-camile-my77wpwr-2-pvz2o.jpg",
+        "assets/products/conjunto-camile-my77wrhl-3-cpiuj.jpg",
+        "assets/products/conjunto-camile-my77wszo-4-oj3d4.jpg",
+        "assets/products/conjunto-camile-my77wukj-5-ogcen.jpg",
+        "assets/products/conjunto-camile-my77ww5h-6-u8t1t.jpg",
+        "assets/products/conjunto-camile-my77wxt6-7-arxyf.jpg"
+      ],
+      "createdAt": "2026-12-28T11:41:16.968Z"
     },
     {
       "id": "prod_1798295468236",
@@ -182,10 +146,8 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/macacao-marilia-my4iovsw-1-o3hs1.jpg",
-        "assets/products/macacao-marilia-my4ioxin-2-t7ce9.jpg",
         "assets/products/macacao-marilia-my4ioyuy-3-osxsj.jpg",
-        "assets/products/macacao-marilia-my4ip0fu-4-3jtt3.jpg",
+        "assets/products/macacao-marilia-my4ioxin-2-t7ce9.jpg",
         "assets/products/macacao-marilia-my4ip1sg-5-z98nf.jpg",
         "assets/products/macacao-marilia-my4ip3iz-6-nrke1.jpg"
       ],
@@ -205,12 +167,9 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/vestido-tati-my4inzg8-1-f4pfv.jpg",
-        "assets/products/vestido-tati-my4io16f-2-9u59j.jpg",
-        "assets/products/vestido-tati-my4io2sc-3-lqidk.jpg",
-        "assets/products/vestido-tati-my4ip5ce-4-iodkv.jpg",
         "assets/products/vestido-tati-my4ip6ue-5-afxr7.jpg",
-        "assets/products/vestido-tati-my4ip83x-6-8q2pd.jpg"
+        "assets/products/vestido-tati-my4io16f-2-9u59j.jpg",
+        "assets/products/vestido-tati-my4io2sc-3-lqidk.jpg"
       ],
       "createdAt": "2026-12-26T14:30:26.314Z"
     },
@@ -228,10 +187,8 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/macacao-muscle-my4in1tc-1-60tmr.jpg",
-        "assets/products/macacao-muscle-my4in3cs-2-3jon1.jpg",
         "assets/products/macacao-muscle-my4in4yx-3-ytvat.jpg",
-        "assets/products/macacao-muscle-my4in6pa-4-lq5b5.jpg"
+        "assets/products/macacao-muscle-my4in3cs-2-3jon1.jpg"
       ],
       "createdAt": "2026-12-26T14:29:42.744Z"
     },
@@ -316,29 +273,9 @@
       "createdAt": "2026-12-26T14:25:05.761Z"
     },
     {
-      "id": "prod_1798295027664",
-      "name": "Macacão Aladim",
-      "category": "macacao",
-      "collectionId": "col_festas",
-      "retailPrice": 90,
-      "wholesalePrice": 72,
-      "fabric": "Malha suede",
-      "size": "36 ao 42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/macacao-aladim-my4ifftt-1-efo70.jpg",
-        "assets/products/macacao-aladim-my4ifhop-2-5rie1.jpg",
-        "assets/products/macacao-aladim-my4ifj14-3-nuxs7.jpg"
-      ],
-      "createdAt": "2026-12-26T14:23:47.664Z"
-    },
-    {
       "id": "prod_1798294962227",
       "name": "Pólo Tricô",
-      "category": "vestidos",
+      "category": "blusas",
       "collectionId": "col_festas",
       "retailPrice": 60,
       "wholesalePrice": 48,
@@ -474,7 +411,7 @@
     {
       "id": "prod_1798294129970",
       "name": "*blusa Melissa   ⤴️ 💕*  → *varejo:*   R$  60,00  → *atacado:*  R$   48,00  → *Tecido:*  crepe Larissa  → *Tamanho: veste 38 ao 42",
-      "category": "vestidos",
+      "category": "blusas",
       "collectionId": "col_festas",
       "retailPrice": 60,
       "wholesalePrice": 48,
@@ -485,8 +422,13 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my77wz9k-1-u8142.jpg",
         "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my4hw764-1-rm9zx.jpg",
-        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my4hw8od-2-vsm1v.jpg"
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my4hw8od-2-vsm1v.jpg",
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my77x0nk-4-de9kk.jpg",
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my77x2la-5-wqa75.jpg",
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my77x4ag-6-mp513.jpg",
+        "assets/products/blusa-melissa-varejo-r-60-00-atacado-r-48-00-tecido-crepe-larissa-tamanho-veste-38-ao-42-my77x5r9-7-vej48.jpg"
       ],
       "createdAt": "2026-12-26T14:08:49.973Z"
     },
@@ -524,7 +466,8 @@
       "isFeatured": false,
       "images": [
         "assets/products/vestido-geovana-my4hsbi0-1-v70xu.jpg",
-        "assets/products/vestido-geovana-my4hsd7k-2-yrnix.jpg"
+        "assets/products/vestido-geovana-my4hsd7k-2-yrnix.jpg",
+        "assets/products/vestido-geovana-my77x7ah-3-or5l4.jpg"
       ],
       "createdAt": "2026-12-26T14:05:48.942Z"
     },
@@ -657,24 +600,6 @@
       "createdAt": "2026-12-26T12:37:44.470Z"
     },
     {
-      "id": "prod_1798288581196",
-      "name": "Vestido Líla",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Crepe alfaiataria",
-      "size": "38 ao 42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-lila-my4h7kb6-1-bci2i.jpg"
-      ],
-      "createdAt": "2026-12-26T12:36:21.196Z"
-    },
-    {
       "id": "prod_1798288541451",
       "name": "Vestido Mirela",
       "category": "vestidos",
@@ -753,27 +678,6 @@
       "createdAt": "2026-12-26T12:27:10.871Z"
     },
     {
-      "id": "prod_1798287979867",
-      "name": "Pólo Tricô",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 60,
-      "wholesalePrice": 48,
-      "fabric": "Tricô modal",
-      "size": "36 ao 42/44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/polo-trico-my4hc9tb-1-wkvzr.jpg",
-        "assets/products/polo-trico-my4hcbal-2-qkwyy.jpg",
-        "assets/products/polo-trico-my4hccnr-3-pwztz.jpg",
-        "assets/products/polo-trico-my4hce2f-4-tkt8v.jpg"
-      ],
-      "createdAt": "2026-12-26T12:26:19.869Z"
-    },
-    {
       "id": "prod_1798287588394",
       "name": "Vestido lacinho",
       "category": "vestidos",
@@ -813,7 +717,7 @@
     {
       "id": "prod_1798286883842",
       "name": "Colete tricô",
-      "category": "vestidos",
+      "category": "blusas",
       "collectionId": "col_festas",
       "retailPrice": 70,
       "wholesalePrice": 56,
@@ -850,5 +754,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:39:37.107Z"
+  "updatedAt": "2026-12-28T11:53:01.196Z"
 }
