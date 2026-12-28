@@ -22,6 +22,30 @@
   ],
   "products": [
     {
+      "id": "prod_1798457963282",
+      "name": "Conjunto Camile",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 140,
+      "wholesalePrice": 112,
+      "fabric": "Crepe invicto bordado",
+      "size": "P36/38 e M40",
+      "colors": "Rosa e azul",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-camile-my77fpri-1-mid2r.jpg",
+        "assets/products/conjunto-camile-my77fr8t-2-z1nq0.jpg",
+        "assets/products/conjunto-camile-my77fsq3-3-ix6ja.jpg",
+        "assets/products/conjunto-camile-my77fu90-4-lqvtk.jpg",
+        "assets/products/conjunto-camile-my77fvwo-5-mje7p.jpg",
+        "assets/products/conjunto-camile-my77fxep-6-3yq77.jpg",
+        "assets/products/conjunto-camile-my77fywt-7-b78an.jpg"
+      ],
+      "createdAt": "2026-12-28T11:39:23.283Z"
+    },
+    {
       "id": "prod_1798457863279",
       "name": "Macacão Sara",
       "category": "macacao",
@@ -826,5 +850,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T11:37:56.959Z"
+  "updatedAt": "2026-12-28T11:39:37.107Z"
 }
