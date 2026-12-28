@@ -2647,6 +2647,7 @@
       const GH_TOKEN_KEY = 'mix_rouparia_gh_token_v1';
       const SYNC_DIRTY_KEY = 'mix_rouparia_sync_dirty_v1';
       const LAST_SYNC_KEY = 'mix_rouparia_last_sync_v1';
+      const BASE_UPDATED_KEY = 'mix_rouparia_base_updated_v1';
       const DEFAULT_INSTAGRAM_HANDLE = 'mixrouparia';
       const DEFAULT_INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/mixrouparia?hvrq=ZGE5OG83MGttdXhw';
       const STORAGE_KEY = 'mix_rouparia_web_state_v1';
@@ -2718,6 +2719,41 @@
       }
       function setLastSyncAt(iso) {
         try { if (iso) localStorage.setItem(LAST_SYNC_KEY, iso); } catch (e) {}
+      }
+      function getBaseUpdatedAt() {
+        try { return localStorage.getItem(BASE_UPDATED_KEY) || ''; } catch (e) { return ''; }
+      }
+      function setBaseUpdatedAt(iso) {
+        try { if (iso) localStorage.setItem(BASE_UPDATED_KEY, iso); } catch (e) {}
+      }
+      function hasInlineDataPhotos(obj) {
+        if (!obj) return false;
+        if (String((obj.settings || {}).logo || '').startsWith('data:')) return true;
+        if ((obj.collections || []).some((c) => String(c.cover || '').startsWith('data:'))) return true;
+        return (obj.products || []).some((p) => (p.images || []).some((img) => String(img).startsWith('data:')));
+      }
+      async function fetchLatestRemoteCatalog() {
+        // When admin token is configured, read directly from GitHub API to bypass 30-60s CDN cache!
+        if (!clientMode && getGhToken()) {
+          try {
+            const resp = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DATA_PATH}?ref=${GH_BRANCH}`, {
+              headers: {
+                'Authorization': 'Bearer ' + getGhToken(),
+                'Accept': 'application/vnd.github.raw+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+              },
+              cache: 'no-store',
+            });
+            if (resp.ok) {
+              const j = await resp.json();
+              if (j && Array.isArray(j.products)) return j;
+            }
+          } catch (e) {}
+        }
+        const resp = await fetch(`${GH_DATA_PATH}?v=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) return null;
+        const j = await resp.json();
+        return (j && Array.isArray(j.products)) ? j : null;
       }
 
       function resolveImgSrc(src) {
@@ -2845,7 +2881,7 @@
         publishCatalogToGitHub(true);
       }
 
-      async function publishCatalogToGitHub(silent = false) {
+      async function publishCatalogToGitHub(silent = false, optsForceOverwrite = false) {
         const tok = getGhToken();
         if (!tok) {
           syncStatus = 'disconnected';
@@ -2892,6 +2928,36 @@
             prod.images = nextImgs;
           }
 
+          // Check if another device published a newer version before overwriting
+          if (!optsForceOverwrite) {
+            try {
+              const live = await fetchLatestRemoteCatalog();
+              const base = getBaseUpdatedAt();
+              if (live && live.updatedAt && base && live.updatedAt > base) {
+                const proceed = confirm(
+                  'Outro aparelho atualizou o catálogo recentemente (' +
+                  live.products.length + ' peças no site).\n\n' +
+                  'Toque em CANCELAR para baixar a versão mais recente (recomendado) ou OK para manter as alterações deste aparelho.'
+                );
+                if (!proceed) {
+                  state = {
+                    settings: Object.assign({}, SEED.settings, live.settings || {}),
+                    collections: Array.isArray(live.collections) ? live.collections : [],
+                    products: live.products,
+                  };
+                  setDirty(false);
+                  setBaseUpdatedAt(live.updatedAt);
+                  setLastSyncAt(live.updatedAt);
+                  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                  syncStatus = 'synced';
+                  renderAll();
+                  showToast('Catálogo atualizado com a versão mais recente do site!');
+                  return false;
+                }
+              }
+            } catch (e) {}
+          }
+
           draft.version = 1;
           draft.updatedAt = new Date().toISOString();
 
@@ -2929,6 +2995,7 @@
           state = draft;
           setDirty(false);
           setLastSyncAt(draft.updatedAt);
+          setBaseUpdatedAt(draft.updatedAt);
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 
           syncStatus = 'synced';
@@ -2996,34 +3063,39 @@
         } else if (isDirty() || syncStatus === 'pending') {
           bar.classList.add('pending');
           textEl.innerHTML = '<strong>Alterações prontas para publicar</strong> no link das clientes.';
-          actionsEl.innerHTML = `<button class="btn btn-primary btn-sm" type="button" id="btnSyncNow">Publicar agora</button>`;
+          actionsEl.innerHTML = `<button class="btn btn-outline btn-sm" type="button" id="btnSyncDiscard">Atualizar</button><button class="btn btn-primary btn-sm" type="button" id="btnSyncNow">Publicar</button>`;
           document.getElementById('btnSyncNow').addEventListener('click', () => publishCatalogToGitHub(false));
+          document.getElementById('btnSyncDiscard').addEventListener('click', () => {
+            if (confirm('Descartar alterações não publicadas deste celular e baixar a versão mais recente do site?')) {
+              fetchPublishedCatalog(true);
+            }
+          });
         } else {
           bar.classList.add('synced');
           const last = getLastSyncAt();
           const timeHint = last ? ' • ' + new Date(last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
-          textEl.innerHTML = `<strong>Tudo publicado automaticamente</strong>${timeHint}`;
-          actionsEl.innerHTML = `<button class="btn btn-outline btn-sm" type="button" id="btnSyncRefresh">Publicar agora</button>`;
-          document.getElementById('btnSyncRefresh').addEventListener('click', () => publishCatalogToGitHub(false));
+          textEl.innerHTML = `<strong>Sincronizado com o site</strong>${timeHint}`;
+          actionsEl.innerHTML = `<button class="btn btn-outline btn-sm" type="button" id="btnSyncRefresh">Atualizar</button>`;
+          document.getElementById('btnSyncRefresh').addEventListener('click', async () => {
+            await fetchPublishedCatalog(true);
+            showToast(`Atualizado! ${state.products.length} peças carregadas do site.`);
+          });
         }
       }
 
-      async function fetchPublishedCatalog() {
+      async function fetchPublishedCatalog(forcePull = false) {
         if (!window.location.protocol.startsWith('http')) {
           if (!clientMode) {
             syncStatus = getGhToken() ? (isDirty() ? 'pending' : 'synced') : 'disconnected';
             renderSyncBar();
           }
-          return;
+          return false;
         }
         try {
-          const resp = await fetch(`${GH_DATA_PATH}?v=${Date.now()}`, { cache: 'no-store' });
-          if (!resp.ok) return;
-          const remote = await resp.json();
-          if (!remote || !Array.isArray(remote.products)) return;
+          const remote = await fetchLatestRemoteCatalog();
+          if (!remote || !Array.isArray(remote.products)) return false;
 
           if (clientMode) {
-            // Clients ALWAYS display the live published catalog from GitHub Pages!
             state = {
               settings: Object.assign({}, SEED.settings, remote.settings || {}),
               collections: Array.isArray(remote.collections) ? remote.collections : [],
@@ -3031,30 +3103,41 @@
             };
             if (!initModo) activePriceMode = state.settings.defaultPriceMode || 'ambos';
             renderAll();
-          } else {
-            // Admin mode: protect any unpublished pieces saved in this browser!
-            const rawLocal = localStorage.getItem(STORAGE_KEY);
-            let localObj = null;
-            try { if (rawLocal) localObj = JSON.parse(rawLocal); } catch (e) {}
-
-            if (localObj && (isDirty() || hasLocalDraftChanges(localObj, remote))) {
-              setDirty(true);
-              syncStatus = getGhToken() ? 'pending' : 'disconnected';
-              renderSyncBar();
-            } else {
-              state = {
-                settings: Object.assign({}, SEED.settings, remote.settings || {}),
-                collections: Array.isArray(remote.collections) ? remote.collections : [],
-                products: remote.products,
-              };
-              if (!initModo) activePriceMode = state.settings.defaultPriceMode || 'ambos';
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-              syncStatus = getGhToken() ? 'synced' : 'disconnected';
-              renderAll();
-            }
+            return true;
           }
+
+          // Admin mode: keep local edits ONLY if this device genuinely has unpublished changes (isDirty)
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          let localObj = null;
+          try { if (rawLocal) localObj = JSON.parse(rawLocal); } catch (e) {}
+          const localHasUnsaved = !forcePull && localObj && (isDirty() || hasInlineDataPhotos(localObj));
+
+          if (localHasUnsaved) {
+            setDirty(true);
+            syncStatus = getGhToken() ? 'pending' : 'disconnected';
+            renderSyncBar();
+            return true;
+          }
+
+          // Safe multi-device pull: always align cleanly with the latest published catalog on GitHub!
+          state = {
+            settings: Object.assign({}, SEED.settings, remote.settings || {}),
+            collections: Array.isArray(remote.collections) ? remote.collections : [],
+            products: remote.products,
+          };
+          setDirty(false);
+          if (remote.updatedAt) {
+            setBaseUpdatedAt(remote.updatedAt);
+            setLastSyncAt(remote.updatedAt);
+          }
+          if (!initModo) activePriceMode = state.settings.defaultPriceMode || 'ambos';
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          syncStatus = getGhToken() ? 'synced' : 'disconnected';
+          renderAll();
+          return true;
         } catch (e) {
           if (!clientMode) renderSyncBar();
+          return false;
         }
       }
 
@@ -4177,8 +4260,23 @@
         const btn = document.getElementById('btnConnectPublish');
         const oldTxt = btn.textContent;
         btn.disabled = true;
-        btn.textContent = 'Publicando...';
-        const ok = await publishCatalogToGitHub(false);
+        btn.textContent = 'Conectando...';
+        let ok = false;
+        try {
+          // Verify token & check live catalog first so a 2nd phone never overwrites the store by accident!
+          await ghRequest(`/repos/${GH_OWNER}/${GH_REPO}`);
+          const hasLocalPhotos = hasInlineDataPhotos(state);
+          if (hasLocalPhotos && confirm('Este aparelho tem fotos novas ainda não enviadas. Deseja ENVIAR estas peças para o site?\n\n(Toque em CANCELAR para apenas baixar as peças já publicadas no site.)')) {
+            btn.textContent = 'Publicando...';
+            ok = await publishCatalogToGitHub(false, true);
+          } else {
+            ok = await fetchPublishedCatalog(true);
+            if (ok) showToast(`Conectado! ${state.products.length} peças sincronizadas do site.`);
+          }
+        } catch (err) {
+          setGhToken('');
+          showToast('Código do GitHub inválido ou sem permissão para mix-rouparia.');
+        }
         btn.disabled = false;
         btn.textContent = oldTxt;
         if (ok) {
@@ -4603,6 +4701,11 @@
       if (deepLinkPiece && state.products.some((p) => p.id === deepLinkPiece)) {
         openDetail(deepLinkPiece, deepLinkFotoIdx);
       }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !clientMode && !isDirty() && !isPublishing) {
+          fetchPublishedCatalog(false);
+        }
+      });
       fetchPublishedCatalog().then(() => {
         if (deepLinkPiece && !document.getElementById('detailModal').classList.contains('open')) {
           if (state.products.some((p) => p.id === deepLinkPiece)) openDetail(deepLinkPiece, deepLinkFotoIdx);
