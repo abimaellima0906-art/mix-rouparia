@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798547410266",
+      "name": "Vestido Sarah",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 0,
+      "fabric": "Alfaiataria Genova",
+      "size": "Tam único",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-sarah-my8oow6p-1-8vcxj.jpg",
+        "assets/products/vestido-sarah-my8ooxcc-2-rj3jq.jpg",
+        "assets/products/vestido-sarah-my8ooxwj-3-4ey6p.jpg"
+      ],
+      "createdAt": "2026-12-29T12:30:10.270Z"
+    },
+    {
       "id": "prod_1798545414205",
       "name": "Conjunto Mara",
       "category": "conjuntos",
@@ -652,5 +672,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-29T12:16:43.847Z"
+  "updatedAt": "2026-12-29T12:30:14.069Z"
 }
