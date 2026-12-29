@@ -116,7 +116,7 @@
       "retailPrice": 140,
       "wholesalePrice": 112,
       "fabric": "Crepe invicto bordado",
-      "size": "P36/38 e M40",
+      "size": "P36/38 e M40/42",
       "colors": "Rosa e azul",
       "notes": "",
       "status": "disponivel",
@@ -243,7 +243,7 @@
       "retailPrice": 130,
       "wholesalePrice": 104,
       "fabric": "Crepe Larissa",
-      "size": "Único 38/40/42",
+      "size": "Único 36/38",
       "colors": "",
       "notes": "",
       "status": "disponivel",
@@ -754,5 +754,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-28T12:57:31.021Z"
+  "updatedAt": "2026-12-29T12:14:00.640Z"
 }
