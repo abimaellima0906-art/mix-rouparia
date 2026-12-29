@@ -2847,30 +2847,37 @@
         return resp.status === 204 ? null : resp.json();
       }
 
-      async function uploadDataUrlIfNeeded(dataUrl, slugBase, indexHint) {
-        if (!dataUrl || !String(dataUrl).startsWith('data:image/')) return dataUrl;
-        if (uploadedDataUrlMap[dataUrl]) return uploadedDataUrlMap[dataUrl];
+      let syncProgressText = '';
+      const uploadedBlobShaMap = Object.create(null); // fingerprint -> { path, sha }
 
-        const parts = dataUrl.split(',');
-        const mimeMatch = parts[0].match(/data:([^;]+);/);
-        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-        const ext = mime.includes('png') ? 'png' : (mime.includes('webp') ? 'webp' : 'jpg');
-        const rand = Math.random().toString(36).slice(2, 7);
-        const safeSlug = slugifyName(slugBase || 'peca');
-        const remotePath = `assets/products/${safeSlug}-${Date.now().toString(36)}-${indexHint || 1}-${rand}.${ext}`;
+      function imgFingerprint(dataUrl) {
+        const s = String(dataUrl || '');
+        return s.length + ':' + s.slice(22, 62) + ':' + s.slice(-40);
+      }
 
-        await ghRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/${remotePath}`, {
-          method: 'PUT',
-          body: JSON.stringify({
-            message: `Adiciona foto ${safeSlug}`,
-            content: parts[1],
-            branch: GH_BRANCH,
-          }),
-        });
+      async function ghRequestWithRetry(path, opts = {}, retries = 3) {
+        let lastErr;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            return await ghRequest(path, opts);
+          } catch (err) {
+            lastErr = err;
+            const status = err && err.status;
+            const retryable = !status || status === 429 || status === 409 || status >= 500;
+            if (!retryable || attempt === retries) throw err;
+            const waitMs = 1200 * Math.pow(2, attempt);
+            await new Promise((r) => setTimeout(r, waitMs));
+          }
+        }
+        throw lastErr;
+      }
 
-        localPreviewMap[remotePath] = dataUrl;
-        uploadedDataUrlMap[dataUrl] = remotePath;
-        return remotePath;
+      function setSyncProgress(msg) {
+        syncProgressText = msg || '';
+        const textEl = document.getElementById('syncBarText');
+        if (textEl && syncStatus === 'syncing') {
+          textEl.innerHTML = '<strong>Publicando no site...</strong> ' + esc(syncProgressText);
+        }
       }
 
       function scheduleAutoPublish() {
@@ -2898,37 +2905,11 @@
         publishQueued = false;
         syncStatus = 'syncing';
         syncErrorMsg = '';
+        syncProgressText = 'preparando...';
         renderSyncBar();
 
         try {
-          // Clone state & upload any inline data: images to assets/products/*.jpg
-          const draft = JSON.parse(JSON.stringify(state));
-
-          if (draft.settings && String(draft.settings.logo || '').startsWith('data:image/')) {
-            draft.settings.logo = await uploadDataUrlIfNeeded(draft.settings.logo, 'logo-loja', 0);
-          }
-
-          for (const col of (draft.collections || [])) {
-            if (col.cover && String(col.cover).startsWith('data:image/')) {
-              col.cover = await uploadDataUrlIfNeeded(col.cover, 'capa-' + col.name, 0);
-            }
-          }
-
-          for (const prod of (draft.products || [])) {
-            const nextImgs = [];
-            const imgs = prod.images || [];
-            for (let i = 0; i < imgs.length; i++) {
-              const src = imgs[i];
-              if (src && String(src).startsWith('data:image/')) {
-                nextImgs.push(await uploadDataUrlIfNeeded(src, prod.name, i + 1));
-              } else if (src) {
-                nextImgs.push(src);
-              }
-            }
-            prod.images = nextImgs;
-          }
-
-          // Check if another device published a newer version before overwriting
+          // 1. Check remote version conflict before overwriting
           if (!optsForceOverwrite) {
             try {
               const live = await fetchLatestRemoteCatalog();
@@ -2958,36 +2939,131 @@
             } catch (e) {}
           }
 
+          // 2. Collect all unique inline data: photos to upload as Git blobs (atomic single commit!)
+          const draft = JSON.parse(JSON.stringify(state));
+          const pendingUploads = []; // { dataUrl, fp, slugBase, indexHint, apply(path) }
+
+          function enqueueImage(dataUrl, slugBase, indexHint, apply) {
+            if (!dataUrl || !String(dataUrl).startsWith('data:image/')) return;
+            const fp = imgFingerprint(dataUrl);
+            if (uploadedBlobShaMap[fp]) {
+              apply(uploadedBlobShaMap[fp].path);
+              localPreviewMap[uploadedBlobShaMap[fp].path] = dataUrl;
+              return;
+            }
+            pendingUploads.push({ dataUrl, fp, slugBase, indexHint, apply });
+          }
+
+          if (draft.settings && String(draft.settings.logo || '').startsWith('data:image/')) {
+            enqueueImage(draft.settings.logo, 'logo-loja', 0, (p) => { draft.settings.logo = p; });
+          }
+          for (const col of (draft.collections || [])) {
+            if (col.cover && String(col.cover).startsWith('data:image/')) {
+              enqueueImage(col.cover, 'capa-' + col.name, 0, (p) => { col.cover = p; });
+            }
+          }
+          for (const prod of (draft.products || [])) {
+            const imgs = prod.images || [];
+            for (let i = 0; i < imgs.length; i++) {
+              const src = imgs[i];
+              if (src && String(src).startsWith('data:image/')) {
+                ((arr, idx) => {
+                  enqueueImage(src, prod.name, idx + 1, (p) => { arr[idx] = p; });
+                })(imgs, i);
+              }
+            }
+          }
+
+          // 3. Upload each unique photo as a Git blob (no commits yet — avoids rate limits & duplicates!)
+          const treeEntries = [];
+          const uploadedNow = new Map(); // fp -> { path, sha }
+          const total = pendingUploads.length;
+
+          for (let i = 0; i < total; i++) {
+            const item = pendingUploads[i];
+            if (uploadedNow.has(item.fp)) {
+              item.apply(uploadedNow.get(item.fp).path);
+              continue;
+            }
+            setSyncProgress(`enviando foto ${i + 1} de ${total}...`);
+            const parts = item.dataUrl.split(',');
+            const mimeMatch = parts[0].match(/data:([^;]+);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const ext = mime.includes('png') ? 'png' : (mime.includes('webp') ? 'webp' : 'jpg');
+            const rand = Math.random().toString(36).slice(2, 7);
+            const safeSlug = slugifyName(item.slugBase || 'peca');
+            const remotePath = `assets/products/${safeSlug}-${Date.now().toString(36)}-${item.indexHint || 1}-${rand}.${ext}`;
+
+            const blobResp = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/blobs`, {
+              method: 'POST',
+              body: JSON.stringify({
+                content: parts[1],
+                encoding: 'base64',
+              }),
+            });
+
+            const entry = { path: remotePath, sha: blobResp.sha };
+            uploadedNow.set(item.fp, entry);
+            uploadedBlobShaMap[item.fp] = entry;
+            localPreviewMap[remotePath] = item.dataUrl;
+            item.apply(remotePath);
+            treeEntries.push({
+              path: remotePath,
+              mode: '100644',
+              type: 'blob',
+              sha: blobResp.sha,
+            });
+          }
+
+          // 4. Create catalog-data.json blob & commit ALL photos + JSON in ONE atomic commit!
+          setSyncProgress('salvando catálogo...');
           draft.version = 1;
           draft.updatedAt = new Date().toISOString();
+          const jsonB64 = utf8ToBase64(JSON.stringify(draft, null, 2));
 
-          const jsonText = JSON.stringify(draft, null, 2);
-          const b64 = utf8ToBase64(jsonText);
+          const dataBlobResp = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/blobs`, {
+            method: 'POST',
+            body: JSON.stringify({
+              content: jsonB64,
+              encoding: 'base64',
+            }),
+          });
+          treeEntries.push({
+            path: GH_DATA_PATH,
+            mode: '100644',
+            type: 'blob',
+            sha: dataBlobResp.sha,
+          });
 
-          // Fetch latest SHA of catalog-data.json and PUT (retry once on 409 conflict)
+          // Retry atomic ref update once if another commit landed concurrently
           for (let attempt = 0; attempt < 2; attempt++) {
-            let sha = null;
-            try {
-              const cur = await ghRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DATA_PATH}?ref=${GH_BRANCH}`);
-              sha = cur && cur.sha ? cur.sha : null;
-            } catch (e) {
-              if (e.status !== 404) throw e;
-            }
-            try {
-              const payload = {
+            const refData = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/ref/heads/${GH_BRANCH}`);
+            const parentSha = refData.object.sha;
+            const parentCommit = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/commits/${parentSha}`);
+            const newTree = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/trees`, {
+              method: 'POST',
+              body: JSON.stringify({
+                base_tree: parentCommit.tree.sha,
+                tree: treeEntries,
+              }),
+            });
+            const newCommit = await ghRequestWithRetry(`/repos/${GH_OWNER}/${GH_REPO}/git/commits`, {
+              method: 'POST',
+              body: JSON.stringify({
                 message: `Atualiza catálogo Mix Rouparia (${draft.products.length} peças)`,
-                content: b64,
-                branch: GH_BRANCH,
-              };
-              if (sha) payload.sha = sha;
-              await ghRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DATA_PATH}`, {
-                method: 'PUT',
-                body: JSON.stringify(payload),
+                tree: newTree.sha,
+                parents: [parentSha],
+              }),
+            });
+            try {
+              await ghRequest(`/repos/${GH_OWNER}/${GH_REPO}/git/refs/heads/${GH_BRANCH}`, {
+                method: 'PATCH',
+                body: JSON.stringify({ sha: newCommit.sha }),
               });
               break;
-            } catch (e) {
-              if (e.status === 409 && attempt === 0) continue;
-              throw e;
+            } catch (err) {
+              if ((err.status === 422 || err.status === 409) && attempt === 0) continue;
+              throw err;
             }
           }
 
@@ -3000,6 +3076,7 @@
 
           syncStatus = 'synced';
           syncErrorMsg = '';
+          syncProgressText = '';
           renderAll();
           if (!silent) showToast('Catálogo publicado! Em ~30–60s já aparece para todas as clientes.');
           else showToast('Atualização publicada automaticamente!');
@@ -3007,16 +3084,22 @@
         } catch (err) {
           console.error('GitHub sync error:', err);
           syncStatus = 'error';
-          if (err && (err.status === 401 || err.status === 403)) {
-            syncErrorMsg = 'Código do GitHub inválido ou sem permissão de gravação (Contents: Read and write).';
+          const code = err && err.status ? ` (HTTP ${err.status})` : (err && err.message ? ` (${err.message.slice(0, 60)})` : '');
+          if (err && err.status === 401) {
+            syncErrorMsg = 'Código do GitHub expirado ou inválido (HTTP 401). Gere um novo em Gerenciar.';
+          } else if (err && err.status === 403) {
+            syncErrorMsg = 'Sem permissão ou limite temporário do GitHub (HTTP 403). Aguarde 1 minuto e toque em Tentar de novo.';
+          } else if (err && err.status === 429) {
+            syncErrorMsg = 'Muitas fotos enviadas seguidas (HTTP 429). Aguarde 1 minuto e toque em Tentar de novo.';
           } else {
-            syncErrorMsg = 'Não foi possível publicar agora. Verifique sua internet e tente novamente.';
+            syncErrorMsg = 'Não foi possível publicar agora' + code + '. Tente novamente.';
           }
           renderSyncBar();
           if (!silent) showToast(syncErrorMsg);
           return false;
         } finally {
           isPublishing = false;
+          syncProgressText = '';
           if (publishQueued) {
             publishQueued = false;
             setTimeout(() => publishCatalogToGitHub(true), 400);
@@ -3039,7 +3122,7 @@
 
         if (syncStatus === 'syncing') {
           bar.classList.add('syncing');
-          textEl.innerHTML = '<strong>Publicando no site das clientes...</strong> enviando fotos e catálogo.';
+          textEl.innerHTML = '<strong>Publicando no site...</strong> ' + esc(syncProgressText || 'enviando fotos e catálogo.');
           actionsEl.innerHTML = '';
         } else if (syncStatus === 'error') {
           bar.classList.add('error');
