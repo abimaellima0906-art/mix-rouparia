@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798554566216",
+      "name": "Vestido Rute",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe alfaiataria",
+      "size": "P36/38  M38/40  G42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-rute-my8sye86-1-ngf1z.jpg",
+        "assets/products/vestido-rute-my8syexc-2-nu5sd.jpg",
+        "assets/products/vestido-rute-my8syffr-3-vqrgt.jpg"
+      ],
+      "createdAt": "2026-12-29T14:29:26.216Z"
+    },
+    {
       "id": "prod_1798547797440",
       "name": "Vestido Meire",
       "category": "vestidos",
@@ -650,5 +670,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-29T13:14:53.739Z"
+  "updatedAt": "2026-12-29T14:29:35.231Z"
 }
