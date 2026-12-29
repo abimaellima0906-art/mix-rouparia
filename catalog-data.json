@@ -22,6 +22,27 @@
   ],
   "products": [
     {
+      "id": "prod_1798547618863",
+      "name": "Conjunto Julieta",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Renda gripiir",
+      "size": "",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-julieta-my8otd4x-1-a11hu.jpg",
+        "assets/products/conjunto-julieta-my8otduz-2-qlira.jpg",
+        "assets/products/conjunto-julieta-my8otekk-3-zwkk3.jpg",
+        "assets/products/conjunto-julieta-my8otf77-4-xqgrz.jpg"
+      ],
+      "createdAt": "2026-12-29T12:33:38.863Z"
+    },
+    {
       "id": "prod_1798547410266",
       "name": "Vestido Sarah",
       "category": "vestidos",
@@ -127,25 +148,6 @@
         "assets/products/vestido-sandy-my8noucg-8-tiott.jpg"
       ],
       "createdAt": "2026-12-29T11:53:51.356Z"
-    },
-    {
-      "id": "prod_1798458374367",
-      "name": "Conjunto Juliana",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Crepe Líbano",
-      "size": "Úni 38 ao 42",
-      "colors": "Bege",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-juliana-my77w2r9-1-i8jxx.jpg",
-        "assets/products/conjunto-juliana-my77w49e-2-m9hln.jpg"
-      ],
-      "createdAt": "2026-12-28T11:46:14.367Z"
     },
     {
       "id": "prod_1798458337086",
@@ -672,5 +674,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-29T12:30:14.069Z"
+  "updatedAt": "2026-12-29T12:33:43.474Z"
 }
