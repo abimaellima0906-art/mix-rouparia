@@ -102,25 +102,6 @@
       "createdAt": "2026-12-30T12:24:54.058Z"
     },
     {
-      "id": "prod_1798633126230",
-      "name": "Vestido Degagê",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 140,
-      "wholesalePrice": 112,
-      "fabric": "Crepe Barbie alfaiataria",
-      "size": "Úni. Veste do 40 ao 44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-degage-mya3q2ew-1-4t1lq.jpg",
-        "assets/products/vestido-degage-mya3q3b6-2-uezfn.jpg"
-      ],
-      "createdAt": "2026-12-30T12:18:46.230Z"
-    },
-    {
       "id": "prod_1798633039849",
       "name": "Macacão Lupita",
       "category": "macacao",
@@ -818,5 +799,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T15:22:24.485Z"
+  "updatedAt": "2026-12-30T15:23:49.440Z"
 }
