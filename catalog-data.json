@@ -607,7 +607,9 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/conjunto-cascata-malha-my4iby15-1-e1dbx.jpg"
+        "assets/products/conjunto-cascata-malha-my4iby15-1-e1dbx.jpg",
+        "assets/products/conjunto-cascata-malha-mya4ptui-2-ivqvo.jpg",
+        "assets/products/conjunto-cascata-malha-mya4puz1-3-dsqb5.jpg"
       ],
       "createdAt": "2026-12-26T14:21:04.628Z"
     },
@@ -897,5 +899,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:44:04.140Z"
+  "updatedAt": "2026-12-30T12:46:37.326Z"
 }
