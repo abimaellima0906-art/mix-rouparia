@@ -22,6 +22,30 @@
   ],
   "products": [
     {
+      "id": "prod_1798632906301",
+      "name": "Vestido Lupita",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Crepe Barbie Alfaiataria",
+      "size": "Único 40/42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-lupita-mya3lday-1-dy435.jpg",
+        "assets/products/vestido-lupita-mya3le50-2-342pk.jpg",
+        "assets/products/vestido-lupita-mya3lexe-3-lk280.jpg",
+        "assets/products/vestido-lupita-mya3lfsy-4-abvzy.jpg",
+        "assets/products/vestido-lupita-mya3lgif-5-am5v6.jpg",
+        "assets/products/vestido-lupita-mya3lhar-6-sf373.jpg",
+        "assets/products/vestido-lupita-mya3li3d-7-r4qdu.jpg"
+      ],
+      "createdAt": "2026-12-30T12:15:06.303Z"
+    },
+    {
       "id": "prod_1798632621991",
       "name": "Vestido Florença",
       "category": "vestidos",
@@ -772,5 +796,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:12:19.608Z"
+  "updatedAt": "2026-12-30T12:15:14.488Z"
 }
