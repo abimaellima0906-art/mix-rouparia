@@ -126,27 +126,6 @@
       "createdAt": "2026-12-30T12:15:06.303Z"
     },
     {
-      "id": "prod_1798632621991",
-      "name": "Vestido Florença",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 120,
-      "wholesalePrice": 96,
-      "fabric": "Crepe verona",
-      "size": "Veste 40/42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-florenca-mya3f9v0-1-nx4eq.jpg",
-        "assets/products/vestido-florenca-mya3fahg-2-9etmq.jpg",
-        "assets/products/vestido-florenca-mya3fbib-3-1ec8l.jpg",
-        "assets/products/vestido-florenca-mya3fc57-4-f2uhx.jpg"
-      ],
-      "createdAt": "2026-12-30T12:10:21.992Z"
-    },
-    {
       "id": "prod_1798632356443",
       "name": "Conjunto Menezes",
       "category": "conjuntos",
@@ -758,5 +737,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T20:19:21.342Z"
+  "updatedAt": "2026-12-30T20:24:48.497Z"
 }
