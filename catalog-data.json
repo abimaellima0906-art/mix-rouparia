@@ -589,7 +589,10 @@
       "isFeatured": false,
       "images": [
         "assets/products/tubinho-my4hxog4-1-2wjg0.jpg",
-        "assets/products/tubinho-my4hxqb0-2-l9hns.jpg"
+        "assets/products/tubinho-my4hxqb0-2-l9hns.jpg",
+        "assets/products/tubinho-mya3uz0c-3-4i9dc.jpg",
+        "assets/products/tubinho-mya3uzzd-4-2hna6.jpg",
+        "assets/products/tubinho-mya3v0ri-5-bbjyr.jpg"
       ],
       "createdAt": "2026-12-26T14:09:59.028Z"
     },
@@ -837,5 +840,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:18:48.305Z"
+  "updatedAt": "2026-12-30T12:22:38.231Z"
 }
