@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798635009398",
+      "name": "Conjunto Aladim",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Malha poliamida",
+      "size": "Veste do 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-aladim-mya4ufye-1-lv708.jpg",
+        "assets/products/conjunto-aladim-mya4ugql-2-tolv1.jpg",
+        "assets/products/conjunto-aladim-mya4uhj3-3-298o6.jpg"
+      ],
+      "createdAt": "2026-12-30T12:50:09.398Z"
+    },
+    {
       "id": "prod_1798634924622",
       "name": "Conjunto Sandra",
       "category": "conjuntos",
@@ -921,5 +941,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:48:49.519Z"
+  "updatedAt": "2026-12-30T12:50:12.878Z"
 }
