@@ -192,25 +192,6 @@
       "createdAt": "2026-12-30T12:05:56.444Z"
     },
     {
-      "id": "prod_1798632090389",
-      "name": "Vestido Mores",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Crepe Salina",
-      "size": "36 ao 40/42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-mores-mya33vnf-1-g1bxc.jpg",
-        "assets/products/vestido-mores-mya33w92-2-e8txr.jpg"
-      ],
-      "createdAt": "2026-12-30T12:01:30.389Z"
-    },
-    {
       "id": "prod_1798631790613",
       "name": "Macacão Bruna",
       "category": "macacao",
@@ -799,5 +780,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T15:23:49.440Z"
+  "updatedAt": "2026-12-30T16:51:31.908Z"
 }
