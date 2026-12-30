@@ -389,31 +389,6 @@
       "createdAt": "2026-12-29T11:55:21.571Z"
     },
     {
-      "id": "prod_1798545231356",
-      "name": "Vestido Sandy",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Linho",
-      "size": "36/38/40",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-sandy-my8noju5-1-b4v9y.jpg",
-        "assets/products/vestido-sandy-my8nolce-2-328b3.jpg",
-        "assets/products/vestido-sandy-my8nomrb-3-siw1y.jpg",
-        "assets/products/vestido-sandy-my8noo3n-4-d1zqd.jpg",
-        "assets/products/vestido-sandy-my8noprd-5-zebh7.jpg",
-        "assets/products/vestido-sandy-my8norcf-6-yw92n.jpg",
-        "assets/products/vestido-sandy-my8nosu9-7-i19mf.jpg",
-        "assets/products/vestido-sandy-my8noucg-8-tiott.jpg"
-      ],
-      "createdAt": "2026-12-29T11:53:51.356Z"
-    },
-    {
       "id": "prod_1798458337086",
       "name": "Vestido Ingrid",
       "category": "vestidos",
@@ -941,5 +916,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:50:12.878Z"
+  "updatedAt": "2026-12-30T12:55:49.261Z"
 }
