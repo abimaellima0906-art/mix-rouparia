@@ -425,9 +425,7 @@
       "isFeatured": false,
       "images": [
         "assets/products/polo-trico-my4ie1cj-1-rrcwx.jpg",
-        "assets/products/polo-trico-my4ie2qd-2-6wxz1.jpg",
-        "assets/products/polo-trico-my4ie45e-3-ospho.jpg",
-        "assets/products/polo-trico-my4ie5hf-4-vjt47.jpg"
+        "assets/products/polo-trico-my4ie2qd-2-6wxz1.jpg"
       ],
       "createdAt": "2026-12-26T14:22:42.231Z"
     },
@@ -732,5 +730,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:01:32.624Z"
+  "updatedAt": "2026-12-30T12:02:38.587Z"
 }
