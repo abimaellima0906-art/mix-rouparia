@@ -22,6 +22,29 @@
   ],
   "products": [
     {
+      "id": "prod_1798632356443",
+      "name": "Conjunto Menezes",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 120,
+      "wholesalePrice": 96,
+      "fabric": "Crepe Líbano",
+      "size": "Veste 38 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-menezes-mya39kyv-1-vjuam.jpg",
+        "assets/products/conjunto-menezes-mya39lok-2-m88pf.jpg",
+        "assets/products/conjunto-menezes-mya39mgy-3-k3u4s.jpg",
+        "assets/products/conjunto-menezes-mya39n2k-4-dost1.jpg",
+        "assets/products/conjunto-menezes-mya39nla-5-gxfa8.jpg",
+        "assets/products/conjunto-menezes-mya39od5-6-rtlf4.jpg"
+      ],
+      "createdAt": "2026-12-30T12:05:56.444Z"
+    },
+    {
       "id": "prod_1798632090389",
       "name": "Vestido Mores",
       "category": "vestidos",
@@ -730,5 +753,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:02:38.587Z"
+  "updatedAt": "2026-12-30T12:06:02.347Z"
 }
