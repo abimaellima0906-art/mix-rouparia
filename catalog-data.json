@@ -139,10 +139,6 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/conjunto-menezes-mya39kyv-1-vjuam.jpg",
-        "assets/products/conjunto-menezes-mya39lok-2-m88pf.jpg",
-        "assets/products/conjunto-menezes-mya39mgy-3-k3u4s.jpg",
-        "assets/products/conjunto-menezes-mya39n2k-4-dost1.jpg",
         "assets/products/conjunto-menezes-mya39nla-5-gxfa8.jpg",
         "assets/products/conjunto-menezes-mya39od5-6-rtlf4.jpg"
       ],
@@ -737,5 +733,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T20:24:48.497Z"
+  "updatedAt": "2026-12-30T20:26:42.937Z"
 }
