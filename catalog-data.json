@@ -22,6 +22,28 @@
   ],
   "products": [
     {
+      "id": "prod_1798631790613",
+      "name": "Macacão Bruna",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 80,
+      "wholesalePrice": 64,
+      "fabric": "Malha suede",
+      "size": "Veste 36 ao 42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-bruna-mya2xgev-1-u3ncc.jpg",
+        "assets/products/macacao-bruna-mya2xh6b-2-4owaa.jpg",
+        "assets/products/macacao-bruna-mya2xhum-3-lq8bn.jpg",
+        "assets/products/macacao-bruna-mya2xief-4-hzwuu.jpg",
+        "assets/products/macacao-bruna-mya2xivk-5-q6xd1.jpg"
+      ],
+      "createdAt": "2026-12-30T11:56:30.613Z"
+    },
+    {
       "id": "prod_1798630986456",
       "name": "Vestido Mídi",
       "category": "vestidos",
@@ -691,5 +713,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T11:43:09.567Z"
+  "updatedAt": "2026-12-30T11:56:35.666Z"
 }
