@@ -22,6 +22,28 @@
   ],
   "products": [
     {
+      "id": "prod_1798634924622",
+      "name": "Conjunto Sandra",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alfaiat. Marrant",
+      "size": "Veste do 38 ao 42",
+      "colors": "Rosa, preto e amarelo",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-sandra-mya4smkt-1-g6nze.jpg",
+        "assets/products/conjunto-sandra-mya4snef-2-gl1cw.jpg",
+        "assets/products/conjunto-sandra-mya4so1f-3-grrvx.jpg",
+        "assets/products/conjunto-sandra-mya4soi9-4-zn75p.jpg",
+        "assets/products/conjunto-sandra-mya4sp5q-5-q969e.jpg"
+      ],
+      "createdAt": "2026-12-30T12:48:44.625Z"
+    },
+    {
       "id": "prod_1798634570327",
       "name": "Vestido Renata",
       "category": "vestidos",
@@ -899,5 +921,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:46:37.326Z"
+  "updatedAt": "2026-12-30T12:48:49.519Z"
 }
