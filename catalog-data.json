@@ -474,25 +474,6 @@
       "createdAt": "2026-12-26T14:31:08.236Z"
     },
     {
-      "id": "prod_1798295426314",
-      "name": "Vestido Tati",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Crepe salina",
-      "size": "Veste 40 /42/44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-tati-my8noyou-1-yfdve.jpg",
-        "assets/products/vestido-tati-my4io16f-2-9u59j.jpg"
-      ],
-      "createdAt": "2026-12-26T14:30:26.314Z"
-    },
-    {
       "id": "prod_1798295382740",
       "name": "Macacão MUSCLE",
       "category": "macacao",
@@ -532,25 +513,6 @@
         "assets/products/conjunto-aura-my4im2ym-5-2j2c1.jpg"
       ],
       "createdAt": "2026-12-26T14:28:49.847Z"
-    },
-    {
-      "id": "prod_1798295263678",
-      "name": "Conjunto nozinho",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Malha ribana",
-      "size": "Veste do 42  ao 46",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-nozinho-my8np001-1-rs0om.jpg",
-        "assets/products/conjunto-nozinho-my8np1gc-2-j5roh.jpg"
-      ],
-      "createdAt": "2026-12-26T14:27:43.679Z"
     },
     {
       "id": "prod_1798295177094",
@@ -712,24 +674,6 @@
         "assets/products/blusa-tranca-my4hu7kk-2-nz3ol.jpg"
       ],
       "createdAt": "2026-12-26T14:07:14.896Z"
-    },
-    {
-      "id": "prod_1798293948941",
-      "name": "Vestido Geovana",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Crepe Líbano",
-      "size": "Único  40/42/44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-geovana-my77x7ah-3-or5l4.jpg"
-      ],
-      "createdAt": "2026-12-26T14:05:48.942Z"
     },
     {
       "id": "prod_1798293856205",
@@ -914,5 +858,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:57:06.686Z"
+  "updatedAt": "2026-12-30T12:58:56.981Z"
 }
