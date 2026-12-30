@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798634063607",
+      "name": "Vestido Laçinho",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Crepe  expandex",
+      "size": "Veste 36/38",
+      "colors": "Preto",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-lacinho-mya4a68l-1-w4mwr.jpg",
+        "assets/products/vestido-lacinho-mya4a724-2-bu6d5.jpg"
+      ],
+      "createdAt": "2026-12-30T12:34:23.608Z"
+    },
+    {
       "id": "prod_1798633494056",
       "name": "Conjunto Noronha",
       "category": "conjuntos",
@@ -859,5 +878,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:24:56.228Z"
+  "updatedAt": "2026-12-30T12:34:26.390Z"
 }
