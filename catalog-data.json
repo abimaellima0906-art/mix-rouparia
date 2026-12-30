@@ -264,11 +264,9 @@
       "isFeatured": false,
       "images": [
         "assets/products/vestido-ingrid-my77w5rf-1-gwdol.jpg",
-        "assets/products/vestido-ingrid-my77w79e-2-9vb2r.jpg",
         "assets/products/vestido-ingrid-my77w8lt-3-8uru6.jpg",
         "assets/products/vestido-ingrid-my77w9xq-4-zam3l.jpg",
-        "assets/products/vestido-ingrid-my77wbaj-5-l9yjd.jpg",
-        "assets/products/vestido-ingrid-my77wcrl-6-rfg75.jpg"
+        "assets/products/vestido-ingrid-my77wbaj-5-l9yjd.jpg"
       ],
       "createdAt": "2026-12-28T11:45:37.088Z"
     },
@@ -774,5 +772,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:10:26.539Z"
+  "updatedAt": "2026-12-30T12:12:19.608Z"
 }
