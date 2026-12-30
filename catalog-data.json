@@ -22,6 +22,28 @@
   ],
   "products": [
     {
+      "id": "prod_1798633039849",
+      "name": "Macacão Lupita",
+      "category": "macacao",
+      "collectionId": "col_festas",
+      "retailPrice": 130,
+      "wholesalePrice": 104,
+      "fabric": "Alf. Genova",
+      "size": "Veste 40/42",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/macacao-lupita-mya3o7tk-1-r2w0c.jpg",
+        "assets/products/macacao-lupita-mya3o8m7-2-n7qvv.jpg",
+        "assets/products/macacao-lupita-mya3o98z-3-zlbu5.jpg",
+        "assets/products/macacao-lupita-mya3o9yk-4-3zf5n.jpg",
+        "assets/products/macacao-lupita-mya3oao7-5-2zwe9.jpg"
+      ],
+      "createdAt": "2026-12-30T12:17:19.849Z"
+    },
+    {
       "id": "prod_1798632906301",
       "name": "Vestido Lupita",
       "category": "vestidos",
@@ -796,5 +818,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T12:15:14.488Z"
+  "updatedAt": "2026-12-30T12:17:24.324Z"
 }
