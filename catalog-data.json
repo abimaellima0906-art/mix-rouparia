@@ -444,13 +444,7 @@
       "images": [
         "assets/products/vestido-lays-my4h71ft-1-a06bz.jpg",
         "assets/products/vestido-lays-my4h72qv-2-mtp3j.jpg",
-        "assets/products/vestido-lays-my4h741i-3-7msg9.jpg",
-        "assets/products/vestido-lays-my4h75j6-4-ktlpi.jpg",
-        "assets/products/vestido-lays-my4h771k-5-gi2yi.jpg",
-        "assets/products/vestido-lays-my4h78ml-6-rlb6r.jpg",
-        "assets/products/vestido-lays-my4h7a1q-7-v3bgl.jpg",
-        "assets/products/vestido-lays-my4h7bmm-8-jzz7p.jpg",
-        "assets/products/vestido-lays-my4h7d1o-9-mj1pt.jpg"
+        "assets/products/vestido-lays-my4h741i-3-7msg9.jpg"
       ],
       "createdAt": "2026-12-26T12:40:28.038Z"
     },
@@ -514,5 +508,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T16:50:18.877Z"
+  "updatedAt": "2026-12-31T16:53:21.003Z"
 }
