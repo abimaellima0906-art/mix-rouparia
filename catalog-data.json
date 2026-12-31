@@ -22,6 +22,24 @@
   ],
   "products": [
     {
+      "id": "prod_1798717637833",
+      "name": "Vestido Nice",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 100,
+      "wholesalePrice": 80,
+      "fabric": "Malha suede",
+      "size": "Veste 38 ao 44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-nice-mybi1gb7-1-fy0hd.jpg"
+      ],
+      "createdAt": "2026-12-31T11:47:17.833Z"
+    },
+    {
       "id": "prod_1798635009398",
       "name": "Conjunto Aladim",
       "category": "conjuntos",
@@ -203,27 +221,6 @@
         "assets/products/vestido-meire-my8ox6pw-1-q9k4q.jpg"
       ],
       "createdAt": "2026-12-29T12:36:37.440Z"
-    },
-    {
-      "id": "prod_1798547618863",
-      "name": "Conjunto Julieta",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 130,
-      "wholesalePrice": 104,
-      "fabric": "Renda gripiir",
-      "size": "",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-julieta-my8otd4x-1-a11hu.jpg",
-        "assets/products/conjunto-julieta-my8otduz-2-qlira.jpg",
-        "assets/products/conjunto-julieta-my8otekk-3-zwkk3.jpg",
-        "assets/products/conjunto-julieta-my8otf77-4-xqgrz.jpg"
-      ],
-      "createdAt": "2026-12-29T12:33:38.863Z"
     },
     {
       "id": "prod_1798547410266",
@@ -714,5 +711,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T11:41:11.506Z"
+  "updatedAt": "2026-12-31T11:47:19.802Z"
 }
