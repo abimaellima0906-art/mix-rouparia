@@ -167,25 +167,6 @@
       "createdAt": "2026-12-30T11:56:30.613Z"
     },
     {
-      "id": "prod_1798630986456",
-      "name": "Vestido Mídi",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 90,
-      "wholesalePrice": 72,
-      "fabric": "Crepe dunas",
-      "size": "Úni. 38 ao 42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-midi-mya2g7sp-1-41c33.jpg",
-        "assets/products/vestido-midi-mya2g8tb-2-97afb.jpg"
-      ],
-      "createdAt": "2026-12-30T11:43:06.456Z"
-    },
-    {
       "id": "prod_1798554566216",
       "name": "Vestido Rute",
       "category": "vestidos",
@@ -733,5 +714,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-30T20:26:42.937Z"
+  "updatedAt": "2026-12-31T11:41:11.506Z"
 }
