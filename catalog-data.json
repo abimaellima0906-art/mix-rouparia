@@ -22,6 +22,26 @@
   ],
   "products": [
     {
+      "id": "prod_1798717772699",
+      "name": "Vestido Suelen",
+      "category": "vestidos",
+      "collectionId": "col_festas",
+      "retailPrice": 120,
+      "wholesalePrice": 88,
+      "fabric": "Crepe Verona",
+      "size": "Veste 40 ao 42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/vestido-suelen-mybi4cl0-1-yebx7.jpg",
+        "assets/products/vestido-suelen-mybi4daj-2-obvql.jpg",
+        "assets/products/vestido-suelen-mybi4dw2-3-dclyd.jpg"
+      ],
+      "createdAt": "2026-12-31T11:49:32.700Z"
+    },
+    {
       "id": "prod_1798717637833",
       "name": "Vestido Nice",
       "category": "vestidos",
@@ -711,5 +731,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T11:47:19.802Z"
+  "updatedAt": "2026-12-31T11:49:36.212Z"
 }
