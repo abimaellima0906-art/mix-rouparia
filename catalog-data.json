@@ -42,24 +42,6 @@
       "createdAt": "2026-12-31T11:49:32.700Z"
     },
     {
-      "id": "prod_1798717637833",
-      "name": "Vestido Nice",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 100,
-      "wholesalePrice": 80,
-      "fabric": "Malha suede",
-      "size": "Veste 38 ao 44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-nice-mybi1gb7-1-fy0hd.jpg"
-      ],
-      "createdAt": "2026-12-31T11:47:17.833Z"
-    },
-    {
       "id": "prod_1798635009398",
       "name": "Conjunto Aladim",
       "category": "conjuntos",
@@ -731,5 +713,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T11:49:36.212Z"
+  "updatedAt": "2026-12-31T11:57:19.760Z"
 }
