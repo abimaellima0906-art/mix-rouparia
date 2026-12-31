@@ -84,25 +84,6 @@
       "createdAt": "2026-12-30T12:48:44.625Z"
     },
     {
-      "id": "prod_1798633494056",
-      "name": "Conjunto Noronha",
-      "category": "conjuntos",
-      "collectionId": "col_festas",
-      "retailPrice": 120,
-      "wholesalePrice": 96,
-      "fabric": "Crepe Larissa",
-      "size": "Veste do 38  ao 42/44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/conjunto-noronha-mya3xyns-1-zoatc.jpg",
-        "assets/products/conjunto-noronha-mya3xz9q-2-ixgiw.jpg"
-      ],
-      "createdAt": "2026-12-30T12:24:54.058Z"
-    },
-    {
       "id": "prod_1798632906301",
       "name": "Vestido Lupita",
       "category": "vestidos",
@@ -636,5 +617,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T13:44:55.799Z"
+  "updatedAt": "2026-12-31T13:54:22.378Z"
 }
