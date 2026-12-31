@@ -466,26 +466,6 @@
       "createdAt": "2026-12-26T14:01:18.217Z"
     },
     {
-      "id": "prod_1798288828033",
-      "name": "Vestido Lays",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Alf. barbie",
-      "size": "Veste 38 ao 42",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-lays-my4h71ft-1-a06bz.jpg",
-        "assets/products/vestido-lays-my4h72qv-2-mtp3j.jpg",
-        "assets/products/vestido-lays-my4h741i-3-7msg9.jpg"
-      ],
-      "createdAt": "2026-12-26T12:40:28.038Z"
-    },
-    {
       "id": "prod_1798288392735",
       "name": "Conjunto Anny",
       "category": "conjuntos",
@@ -545,5 +525,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T17:55:18.735Z"
+  "updatedAt": "2026-12-31T17:57:50.702Z"
 }
