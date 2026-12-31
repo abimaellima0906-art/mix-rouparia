@@ -212,25 +212,6 @@
       "createdAt": "2026-12-28T11:41:16.968Z"
     },
     {
-      "id": "prod_1798295382740",
-      "name": "Macacão MUSCLE",
-      "category": "macacao",
-      "collectionId": "col_festas",
-      "retailPrice": 90,
-      "wholesalePrice": 72,
-      "fabric": "Malha sensoriale",
-      "size": "Veste 38/40",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/macacao-muscle-my4in4yx-3-ytvat.jpg",
-        "assets/products/macacao-muscle-my4in3cs-2-3jon1.jpg"
-      ],
-      "createdAt": "2026-12-26T14:29:42.744Z"
-    },
-    {
       "id": "prod_1798295329847",
       "name": "Conjunto Aura",
       "category": "conjuntos",
@@ -362,10 +343,8 @@
       "status": "disponivel",
       "isFeatured": false,
       "images": [
-        "assets/products/tubinho-my4hxog4-1-2wjg0.jpg",
-        "assets/products/tubinho-my4hxqb0-2-l9hns.jpg",
-        "assets/products/tubinho-mya3uz0c-3-4i9dc.jpg",
         "assets/products/tubinho-mya3uzzd-4-2hna6.jpg",
+        "assets/products/tubinho-mya3uz0c-3-4i9dc.jpg",
         "assets/products/tubinho-mya3v0ri-5-bbjyr.jpg"
       ],
       "createdAt": "2026-12-26T14:09:59.028Z"
@@ -556,5 +535,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T16:46:38.808Z"
+  "updatedAt": "2026-12-31T16:48:29.886Z"
 }
