@@ -84,25 +84,6 @@
       "createdAt": "2026-12-30T12:48:44.625Z"
     },
     {
-      "id": "prod_1798634570327",
-      "name": "Vestido Renata",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "Alfaiat. Way",
-      "size": "Veste do 40 ao 44",
-      "colors": "Branco",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-renata-mya4mi0z-1-1iapb.jpg",
-        "assets/products/vestido-renata-mya4mjcd-2-p285p.jpg"
-      ],
-      "createdAt": "2026-12-30T12:42:50.327Z"
-    },
-    {
       "id": "prod_1798633494056",
       "name": "Conjunto Noronha",
       "category": "conjuntos",
@@ -655,5 +636,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T12:53:41.669Z"
+  "updatedAt": "2026-12-31T13:44:55.799Z"
 }
