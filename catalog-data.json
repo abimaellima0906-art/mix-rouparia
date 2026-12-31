@@ -22,6 +22,25 @@
   ],
   "products": [
     {
+      "id": "prod_1798739716396",
+      "name": "Conjunto Natalí",
+      "category": "conjuntos",
+      "collectionId": "col_festas",
+      "retailPrice": 110,
+      "wholesalePrice": 88,
+      "fabric": "Alf. barbie",
+      "size": "Veste 42/44",
+      "colors": "",
+      "notes": "",
+      "status": "disponivel",
+      "isFeatured": false,
+      "images": [
+        "assets/products/conjunto-natali-mybv6obb-1-apbud.jpg",
+        "assets/products/conjunto-natali-mybv6p0d-2-7qvew.jpg"
+      ],
+      "createdAt": "2026-12-31T17:55:16.396Z"
+    },
+    {
       "id": "prod_1798739635852",
       "name": "Conjunto nozinho",
       "category": "conjuntos",
@@ -526,5 +545,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T17:53:57.940Z"
+  "updatedAt": "2026-12-31T17:55:18.735Z"
 }
