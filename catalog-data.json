@@ -206,26 +206,6 @@
       "createdAt": "2026-12-29T12:36:37.440Z"
     },
     {
-      "id": "prod_1798547410266",
-      "name": "Vestido Sarah",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 0,
-      "fabric": "Alfaiataria Genova",
-      "size": "Tam único",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-sarah-my8oow6p-1-8vcxj.jpg",
-        "assets/products/vestido-sarah-my8ooxcc-2-rj3jq.jpg",
-        "assets/products/vestido-sarah-my8ooxwj-3-4ey6p.jpg"
-      ],
-      "createdAt": "2026-12-29T12:30:10.270Z"
-    },
-    {
       "id": "prod_1798545321571",
       "name": "Conjunto Ariel",
       "category": "conjuntos",
@@ -617,25 +597,6 @@
       "createdAt": "2026-12-26T12:33:12.737Z"
     },
     {
-      "id": "prod_1798288151976",
-      "name": "Vestido Jessica",
-      "category": "vestidos",
-      "collectionId": "col_festas",
-      "retailPrice": 110,
-      "wholesalePrice": 88,
-      "fabric": "",
-      "size": "",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/vestido-jessica-my4h7tx9-1-ra1iy.jpg",
-        "assets/products/vestido-jessica-my4h7vcb-2-emjt5.jpg"
-      ],
-      "createdAt": "2026-12-26T12:29:11.978Z"
-    },
-    {
       "id": "prod_1798288030870",
       "name": "Vestido Gio",
       "category": "vestidos",
@@ -694,5 +655,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T12:33:30.015Z"
+  "updatedAt": "2026-12-31T12:53:41.669Z"
 }
