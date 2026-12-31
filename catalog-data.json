@@ -212,25 +212,6 @@
       "createdAt": "2026-12-28T11:41:16.968Z"
     },
     {
-      "id": "prod_1798295468236",
-      "name": "Macacão Marília",
-      "category": "macacao",
-      "collectionId": "col_festas",
-      "retailPrice": 130,
-      "wholesalePrice": 104,
-      "fabric": "Crepe Líbano",
-      "size": "M40 G42/44",
-      "colors": "",
-      "notes": "",
-      "status": "disponivel",
-      "isFeatured": false,
-      "images": [
-        "assets/products/macacao-marilia-my8novs5-1-9o6b2.jpg",
-        "assets/products/macacao-marilia-my8noxa8-2-mv15s.jpg"
-      ],
-      "createdAt": "2026-12-26T14:31:08.236Z"
-    },
-    {
       "id": "prod_1798295382740",
       "name": "Macacão MUSCLE",
       "category": "macacao",
@@ -575,5 +556,5 @@
     }
   ],
   "version": 1,
-  "updatedAt": "2026-12-31T16:44:35.422Z"
+  "updatedAt": "2026-12-31T16:46:38.808Z"
 }
